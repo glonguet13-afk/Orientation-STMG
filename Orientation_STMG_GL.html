@@ -1,0 +1,2695 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orientation après un Bac STMG — Académie d'Aix-Marseille (Parcoursup &amp; FORPRO PACA)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1e40af;
+      --primary-dark: #1e3a8a;
+      --primary-light: #dbeafe;
+      --accent: #0284c7;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    a {
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* En-tête principal */
+    header.hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e40af 58%, #0284c7 100%);
+      color: #fff;
+      padding: 2.25rem 1.25rem 2.75rem;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.9rem;
+    }
+
+    header.hero h1 {
+      margin: 0 0 0.65rem;
+      font-size: clamp(1.55rem, 3.1vw, 2.35rem);
+      line-height: 1.2;
+    }
+
+    header.hero p.subtitle {
+      margin: 0;
+      max-width: 940px;
+      color: rgba(255, 255, 255, 0.93);
+      font-size: 1rem;
+    }
+
+    /* Barre de paramètres domicile / transport / département */
+    .commute-bar {
+      margin-top: -1.5rem;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.15rem 1.35rem;
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 0.9fr auto;
+      gap: 0.9rem;
+      align-items: end;
+    }
+
+    @media (max-width: 980px) {
+      .commute-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+
+    .commute-status {
+      grid-column: 1 / -1;
+      font-size: 0.83rem;
+      color: #1e3a8a;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 0.5rem 0.8rem;
+      display: none;
+    }
+
+    .commute-status.visible {
+      display: block;
+    }
+
+    .commute-status.warning {
+      color: #92400e;
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1rem;
+      border-radius: 9px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-sm {
+      padding: 0.42rem 0.72rem;
+      font-size: 0.8rem;
+      border-radius: 7px;
+    }
+
+    /* Méthodologie & Réseaux FORPRO PACA / Privé */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.1fr;
+      gap: 1.15rem;
+      margin-top: 1.35rem;
+    }
+
+    @media (max-width: 960px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.35rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-box h2 {
+      margin: 0 0 0.55rem;
+      font-size: 1.06rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .formula-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      padding: 0.7rem 0.9rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.86rem;
+      margin-top: 0.6rem;
+    }
+
+    .glossary-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.45rem;
+    }
+
+    .glossary-pill {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 0.3rem 0.6rem;
+      border-radius: 8px;
+      font-size: 0.77rem;
+      color: #334155;
+    }
+
+    .network-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-top: 0.55rem;
+    }
+
+    @media (max-width: 640px) {
+      .network-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .network-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.79rem;
+      color: #334155;
+    }
+
+    .network-item strong {
+      color: #1e3a8a;
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    /* Onglets de navigation (5 catégories) */
+    .tabs-wrapper {
+      margin-top: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .tab-btn {
+      flex: 1 1 210px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.89rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.25);
+    }
+
+    .tab-count {
+      background: rgba(15, 23, 42, 0.08);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    /* Barre de filtres & recherche */
+    .toolbar {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.95rem 1.15rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1 1 300px;
+      max-width: 520px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.58rem 0.85rem;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .filter-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-right: 0.2rem;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .chip {
+      padding: 0.36rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .chip:hover {
+      background: #f8fafc;
+    }
+
+    .chip.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+
+    .chip-modalite.active {
+      background: #1e40af;
+      color: #fff;
+      border-color: #1e40af;
+    }
+
+    /* Section active */
+    .section-panel {
+      display: none;
+      margin-top: 1.15rem;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    .section-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.35rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .section-header h2 {
+      margin: 0 0 0.25rem;
+      font-size: 1.22rem;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.91rem;
+    }
+
+    /* Tableau responsive */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1020px;
+    }
+
+    thead th {
+      background: #f1f5f9;
+      color: #1e293b;
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 0.85rem 0.9rem;
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 0;
+    }
+
+    tbody td {
+      padding: 0.95rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 0.88rem;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .formation-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .formation-desc {
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .meta-tag {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      margin-bottom: 0.3rem;
+    }
+
+    .modalite-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      margin-top: 0.2rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .modalite-pill {
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 0.14rem 0.46rem;
+      border-radius: 5px;
+      display: inline-block;
+    }
+
+    .mod-scolaire {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .mod-alternance {
+      background: #fff7ed;
+      color: #9a3412;
+      border: 1px solid #fed7aa;
+    }
+
+    .mod-mixte {
+      background: #f5f3ff;
+      color: #5b21b6;
+      border: 1px solid #ddd6fe;
+    }
+
+    .mod-forpro {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .dept-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      margin-top: 0.25rem;
+    }
+
+    .dept-pill {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 0.12rem 0.42rem;
+      border-radius: 5px;
+    }
+
+    .commute-row-badge {
+      display: inline-block;
+      margin-top: 0.38rem;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.24rem 0.55rem;
+      border-radius: 7px;
+      line-height: 1.35;
+    }
+
+    .debouches-list {
+      margin: 0;
+      padding-left: 1rem;
+      color: #334155;
+      font-size: 0.84rem;
+    }
+
+    .debouches-list li {
+      margin-bottom: 0.2rem;
+    }
+
+    /* Tooltip sur l'indice synthétique */
+    .score-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .score-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.38rem 0.68rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: help;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      white-space: nowrap;
+    }
+
+    .score-high {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .score-mid {
+      background: #fef9c3;
+      color: #854d0e;
+    }
+
+    .score-low {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .score-tooltip {
+      visibility: hidden;
+      opacity: 0;
+      width: 255px;
+      background: #0f172a;
+      color: #fff;
+      text-align: left;
+      border-radius: 10px;
+      padding: 0.7rem 0.8rem;
+      position: absolute;
+      z-index: 30;
+      bottom: 125%;
+      left: 50%;
+      transform: translateX(-50%);
+      transition: opacity 0.15s ease;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+      font-size: 0.78rem;
+      line-height: 1.4;
+      pointer-events: none;
+    }
+
+    .score-tooltip::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -6px;
+      border-width: 6px;
+      border-style: solid;
+      border-color: #0f172a transparent transparent transparent;
+    }
+
+    .score-wrapper:hover .score-tooltip,
+    .score-wrapper:focus-within .score-tooltip {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .subscore-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.25rem;
+    }
+
+    .subscore-note {
+      margin-top: 0.35rem;
+      padding-top: 0.35rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      color: #cbd5e1;
+      font-size: 0.72rem;
+    }
+
+    .vigilance-text {
+      font-size: 0.83rem;
+      color: #334155;
+      margin-bottom: 0.55rem;
+    }
+
+    .action-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    /* Modale "Où se former ?" */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 920px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+    }
+
+    .modal-header {
+      padding: 1.15rem 1.4rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 5;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .modal-close {
+      background: #f1f5f9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 1.25rem 1.4rem;
+    }
+
+    .commute-summary {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      padding: 0.75rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .school-list {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .school-item {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 0.9rem 1rem;
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .school-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .school-addr {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .school-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.35rem;
+    }
+
+    .statut-badge {
+      display: inline-block;
+      padding: 0.16rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+
+    .statut-public {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .statut-prive {
+      background: #fae8ff;
+      color: #86198f;
+    }
+
+    .trajet-box {
+      text-align: right;
+      min-width: 195px;
+    }
+
+    .trajet-time {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+    }
+
+    .trajet-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding: 1.5rem 1.25rem 2.25rem;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 0.84rem;
+    }
+
+    footer a {
+      color: #93c5fd;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="badge-top">🎓 Bac STMG • Carte exhaustive de l'Académie d'Aix-Marseille (04 • 05 • 13 • 84) &amp; Réseau FORPRO PACA</div>
+      <h1>Guide interactif des poursuites d'études après un Bac STMG dans l'Académie d'Aix-Marseille</h1>
+      <p class="subtitle">
+        Toutes les formations ci-dessous sont implantées dans l'<strong>Académie d'Aix-Marseille</strong>
+        (<em>Alpes-de-Haute-Provence 04, Hautes-Alpes 05, Bouches-du-Rhône 13, Vaucluse 84</em>), en <strong>lycées publics</strong> (statut scolaire et alternance via <strong>FORPRO PACA / GRETA-CFA</strong>), en <strong>établissements privés &amp; CFA de branche</strong>, à l'<strong>IUT</strong> et à l'<strong>Université</strong>.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Barre de paramètres domicile / transport / département -->
+    <section class="commute-bar" aria-label="Calcul du temps de trajet domicile vers lieu de formation">
+      <div class="field">
+        <label for="domicileInput">🏠 Votre adresse ou commune de domicile (04, 05, 13, 84)</label>
+        <input type="text" id="domicileInput" placeholder="Ex. : 13127 Vitrolles, Luynes, Aix-en-Provence, Marseille, Avignon, Gap..." />
+      </div>
+      <div class="field">
+        <label for="transportSelect">🚌 Moyen de transport utilisé</label>
+        <select id="transportSelect">
+          <option value="transports">Transports en commun (bus / TER / métro / tram)</option>
+          <option value="voiture">Voiture</option>
+          <option value="velo">Vélo / trottinette</option>
+          <option value="marche">Marche à pied</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="deptSelect">📍 Département de formation</label>
+        <select id="deptSelect">
+          <option value="ALL">Tous (04, 05, 13, 84)</option>
+          <option value="13">13 — Bouches-du-Rhône</option>
+          <option value="84">84 — Vaucluse</option>
+          <option value="04">04 — Alpes-de-Haute-Provence</option>
+          <option value="05">05 — Hautes-Alpes</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" id="saveCommuteBtn">Calculer le trajet</button>
+        <button type="button" class="btn btn-outline" id="resetCommuteBtn" title="Réinitialiser">Réinitialiser</button>
+      </div>
+      <div class="commute-status" id="commuteStatus"></div>
+    </section>
+
+    <!-- Méthodologie de l'indice /10 + Réseaux FORPRO PACA & Privé -->
+    <section class="info-grid">
+      <div class="card-box">
+        <h2>📊 Méthodologie de l'indice synthétique (/10) &amp; Sigles</h2>
+        <p style="margin:0; font-size:0.86rem; color:#334155;">
+          Cet indice est une <strong>estimation qualitative d'aide à l'orientation</strong> (de <strong>1</strong> à <strong>10</strong>) pensée pour les élèves de 1re et Terminale STMG.
+          <strong>Survolez (ou cliquez sur) un indice</strong> pour afficher le détail :
+        </p>
+        <div class="formula-box">
+          <strong>• Cohérence pédagogique STMG (/10) :</strong> adéquation avec les spécialités (<em>MSGN</em>, <em>Droit et Économie</em>, et l'enseignement spécifique <em>GF, Mercatique, RHC ou SIG</em>).<br />
+          <strong>• Accessibilité Parcoursup (/10) :</strong> faisabilité réaliste d'admission pour un bachelier STMG dans l'académie (capacités en statut scolaire et en apprentissage).
+        </div>
+        <div class="glossary-list">
+          <span class="glossary-pill"><strong>BUT</strong> : Bachelor Univ. de Technologie (3 ans)</span>
+          <span class="glossary-pill"><strong>BTS</strong> : Brevet de Technicien Supérieur (2 ans)</span>
+          <span class="glossary-pill"><strong>S / A</strong> : Statut scolaire / Alternance</span>
+          <span class="glossary-pill"><strong>CS / FCIL</strong> : Certificat de Spécialisation / Formation Locale</span>
+          <span class="glossary-pill"><strong>BPJEPS / DEJEPS</strong> : Diplômes Jeunesse &amp; Sports</span>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h2>🏛️ Réseau public FORPRO PACA (GRETA-CFA) &amp; Pôles privés / CFA</h2>
+        <p style="margin:0; font-size:0.84rem; color:#334155;">
+          Dans l'académie, les BTS publics en <strong>alternance</strong> sont portés par le réseau <strong>FORPRO PACA</strong> (4 GRETA-CFA hébergés au sein des lycées publics), complétés par les <strong>lycées privés sous contrat (UFA)</strong> et <strong>CFA de branche</strong> :
+        </p>
+        <div class="network-grid">
+          <div class="network-item">
+            <strong>GRETA-CFA Marseille Méditerranée</strong>
+            Siège : Lycée Jean Perrin (Marseille 10e) — couvre Marseille et son bassin.
+          </div>
+          <div class="network-item">
+            <strong>GRETA-CFA Provence</strong>
+            Siège : Lycée Vauvenargues (Aix) — couvre Luynes, Vitrolles, Martigues, Istres, Salon, Aubagne, Arles.
+          </div>
+          <div class="network-item">
+            <strong>GRETA-CFA Vaucluse</strong>
+            Siège : Lycée Philippe de Girard (Avignon) — couvre Avignon, Carpentras, Orange, Cavaillon, Pertuis, Vedène.
+          </div>
+          <div class="network-item">
+            <strong>GRETA-CFA Alpes Provence &amp; CFA Privés</strong>
+            Siège : Lycée D. Villars (Gap, 04/05) + UFA privées (Péguy, Sévigné, Cadenelle, Célony, St-Jean, St-Vincent-de-Paul…) &amp; CFA (AFTRAL, BTP CFA, CFAI, Pigier, IFC, ESARC…).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation par onglets (5 catégories) -->
+    <nav class="tabs-wrapper" role="tablist" aria-label="Catégories d'orientation STMG">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="gestion">
+        <span>1. Gestion &amp; comptabilité</span>
+        <span class="tab-count" id="count-gestion">0</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="commerce">
+        <span>2. Commerce et marketing</span>
+        <span class="tab-count" id="count-commerce">0</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="management">
+        <span>3. Management</span>
+        <span class="tab-count" id="count-management">0</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="universite">
+        <span>4. Université</span>
+        <span class="tab-count" id="count-universite">0</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="complementaire">
+        <span>5. Parcours complémentaires</span>
+        <span class="tab-count" id="count-complementaire">0</span>
+      </button>
+    </nav>
+
+    <!-- Barre de recherche & filtres combinés (Diplôme + Modalité/Réseau) -->
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="🔎 Rechercher un diplôme, un lycée (Jean Monnet, Duby, Périer...), une ville (Vitrolles, Luynes, Gap...)..." />
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Diplôme :</span>
+          <div class="filter-chips" id="typeChips">
+            <button type="button" class="chip active" data-type="ALL">Tous</button>
+            <button type="button" class="chip" data-type="BUT">BUT</button>
+            <button type="button" class="chip" data-type="BTS">BTS</button>
+            <button type="button" class="chip" data-type="LICENCE">Licences / DCG</button>
+            <button type="button" class="chip" data-type="COMPLEMENTAIRE">CS / FCIL / J&amp;S</button>
+            <button type="button" class="chip" data-type="AUTRE">Écoles / Prépa ECT</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="filter-group">
+          <span class="filter-label">Modalité &amp; Réseau :</span>
+          <div class="filter-chips" id="modaliteChips">
+            <button type="button" class="chip chip-modalite active" data-mod="ALL">Toutes modalités</button>
+            <button type="button" class="chip chip-modalite" data-mod="SCOLAIRE">Statut scolaire (S)</button>
+            <button type="button" class="chip chip-modalite" data-mod="ALTERNANCE">Alternance (A)</button>
+            <button type="button" class="chip chip-modalite" data-mod="FORPRO">Réseau public FORPRO PACA (GRETA-CFA)</button>
+            <button type="button" class="chip chip-modalite" data-mod="PUBLIC">Établissements Publics</button>
+            <button type="button" class="chip chip-modalite" data-mod="PRIVE">Privés &amp; CFA de branche</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Conteneurs des 5 parties -->
+    <div id="sectionsContainer"></div>
+  </main>
+
+  <!-- Modale "Où se former ?" -->
+  <div class="modal-backdrop" id="schoolModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalTitle">Établissements dans l'Académie d'Aix-Marseille</h3>
+          <div id="modalSubtitle" style="font-size:0.84rem; color:var(--muted); margin-top:0.2rem;"></div>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Fermer">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p style="margin:0 0 0.4rem;">
+        <strong>Sources institutionnelles de référence :</strong>
+        <a href="https://www.onisep.fr" target="_blank" rel="noopener noreferrer">ONISEP</a>,
+        <a href="https://www.ac-aix-marseille.fr" target="_blank" rel="noopener noreferrer">Académie d'Aix-Marseille</a>,
+        <a href="https://www.forpro-paca.com" target="_blank" rel="noopener noreferrer">FORPRO PACA (GRETA-CFA)</a> et
+        <a href="https://www.parcoursup.gouv.fr" target="_blank" rel="noopener noreferrer">Parcoursup</a>.
+      </p>
+      <p style="margin:0; color:#94a3b8;">
+        Les temps de trajet sont estimés à partir de votre domicile et de votre moyen de transport vers chaque établissement de l'Académie d'Aix-Marseille (04, 05, 13, 84) ; vérifiez les horaires en temps réel (réseaux locaux, TER ZOU!, circulation) et les modalités exactes (statut scolaire / apprentissage FORPRO PACA ou UFA privée) sur la carte officielle Parcoursup.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const ONISEP_GUIDE_STMG = "https://www.onisep.fr/formation/apres-le-bac-les-etudes-superieures/apres-un-bac-techno/que-faire-apres-le-bac-stmg";
+
+    const FORMATIONS = [
+      // ==================== 1. GESTION & COMPTABILITÉ ====================
+      {
+        id: "but-gea",
+        categorie: "gestion",
+        typeFilter: "BUT",
+        nom: "BUT Gestion des Entreprises et des Administrations (GEA)",
+        diplomeDuree: "BUT • 3 ans (Grade Licence)",
+        resume: "Formation phare pour les STMG : comptabilité, finance, contrôle de gestion, ressources humaines ou entrepreneuriat et pilotage des organisations.",
+        debouches: [
+          "Assistant(e) contrôleur de gestion ou comptable",
+          "Chargé(e) de mission RH / gestion de la paie",
+          "Collaborateur(trice) en cabinet d'expertise comptable",
+          "Poursuite en Master (CCA, Finance, RH) ou école de commerce"
+        ],
+        coherence: 10,
+        accessibilite: 8,
+        vigilance: "Forte cohérence avec les spécialités STMG (GF et RHC) : parcours GC2F, GPRH, GEMA et GC2P proposés à Aix-en-Provence, Marseille et Gap.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/but-gestion-des-entreprises-et-des-administrations-parcours-gestion-comptable-fiscale-et-financiere",
+        ecoles: [
+          { nom: "IUT d'Aix-Marseille — Site d'Aix-en-Provence (Gaston Berger)", statut: "Public", modalite: "Statut scolaire & Alternance (dès la 2e ou 3e année)", dept: "13", ville: "Aix-en-Provence", addr: "413 avenue Gaston Berger, 13100 Aix-en-Provence", lat: 43.5162, lon: 5.4485 },
+          { nom: "IUT d'Aix-Marseille — Site de Marseille Saint-Jérôme", statut: "Public", modalite: "Statut scolaire & Alternance (dès la 2e année)", dept: "13", ville: "Marseille", addr: "142 traverse Charles Susini, 13013 Marseille", lat: 43.3385, lon: 5.4112 },
+          { nom: "IUT d'Aix-Marseille — Site de Gap (Pôle Universitaire)", statut: "Public", modalite: "Statut scolaire & Alternance", dept: "05", ville: "Gap", addr: "2 rue Bayard, 05000 Gap", lat: 44.5592, lon: 6.0795 }
+        ]
+      },
+      {
+        id: "but-sd-info",
+        categorie: "gestion",
+        typeFilter: "BUT",
+        nom: "BUT Science des Données (SD) & BUT Informatique (parcours gestion / data)",
+        diplomeDuree: "BUT • 3 ans (Grade Licence)",
+        resume: "Collecter, structurer et analyser les données décisionnelles de l'entreprise ou développer des applications de gestion (recommandé si vous êtes à l'aise en maths ou en SIG).",
+        debouches: [
+          "Data analyst junior / chargé(e) d'études statistiques",
+          "Gestionnaire de bases de données / informatique décisionnelle",
+          "Développeur(se) d'applications ou analyste SIG"
+        ],
+        coherence: 8,
+        accessibilite: 6,
+        vigilance: "Très adapté aux élèves à l'aise en mathématiques et en Systèmes d'Information de Gestion (SIG) ; sélectivité plus marquée en BUT Informatique.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/but-science-des-donnees-parcours-exploration-et-modelisation-statistique",
+        ecoles: [
+          { nom: "IUT d'Avignon — Campus Jean-Henri Fabre (BUT Science des Données)", statut: "Public", modalite: "Statut scolaire & Alternance (dès la 2e année)", dept: "84", ville: "Avignon", addr: "337 chemin des Meinajaries, 84911 Avignon", lat: 43.9112, lon: 4.8855 },
+          { nom: "IUT d'Aix-Marseille — Site d'Aix-en-Provence (BUT Informatique)", statut: "Public", modalite: "Statut scolaire & Alternance (dès la 2e année)", dept: "13", ville: "Aix-en-Provence", addr: "413 avenue Gaston Berger, 13100 Aix-en-Provence", lat: 43.5162, lon: 5.4485 },
+          { nom: "IUT d'Aix-Marseille — Site d'Arles (BUT Informatique)", statut: "Public", modalite: "Statut scolaire & Alternance", dept: "13", ville: "Arles", addr: "Rue Raoul Follereau, 13200 Arles", lat: 43.6715, lon: 4.6335 }
+        ]
+      },
+      {
+        id: "bts-cg",
+        categorie: "gestion",
+        typeFilter: "BTS",
+        nom: "BTS Comptabilité et Gestion (CG)",
+        diplomeDuree: "BTS • 2 ans",
+        resume: "Enregistrer et contrôler les opérations comptables, établir les documents fiscaux et sociaux, analyser la situation financière des organisations.",
+        debouches: [
+          "Comptable en entreprise ou collaborateur(trice) en cabinet",
+          "Gestionnaire de paie",
+          "Poursuite directe en DCG (2e année) ou Licence professionnelle"
+        ],
+        coherence: 10,
+        accessibilite: 8,
+        vigilance: "Très large offre dans les lycées publics de l'académie (statut scolaire et alternance via FORPRO PACA, dont Jean Monnet à Vitrolles) ainsi qu'en établissements privés.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/bts-comptabilite-et-gestion",
+        ecoles: [
+          { nom: "Lycée polyvalent Jean Monnet — Vitrolles (via GRETA-CFA Provence / FORPRO PACA)", statut: "Public", modalite: "Alternance (FORPRO PACA)", dept: "13", ville: "Vitrolles", addr: "Avenue Jean Monnet, 13127 Vitrolles", lat: 43.4515, lon: 5.2465 },
+          { nom: "Lycée Jean Perrin — Marseille 10e (Statut scolaire & GRETA-CFA Marseille Méditerranée)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "13", ville: "Marseille", addr: "74 rue Verdillon, 13010 Marseille", lat: 43.2775, lon: 5.4242 },
+          { nom: "Lycée Marie Curie — Marseille 5e", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "16 boulevard Jeanne d'Arc, 13005 Marseille", lat: 43.2935, lon: 5.3988 },
+          { nom: "Lycée Honoré Daumier — Marseille 8e", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "46 avenue Clot-Bey, 13008 Marseille", lat: 43.2555, lon: 5.3815 },
+          { nom: "Lycée Saint-Exupéry — Marseille 15e", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "529 chemin de la Madrague-Ville, 13015 Marseille", lat: 43.3442, lon: 5.3605 },
+          { nom: "Lycée Émile Zola — Aix-en-Provence (Statut scolaire & GRETA-CFA Provence)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "13", ville: "Aix-en-Provence", addr: "34 avenue de l'Arc de Meyran, 13100 Aix-en-Provence", lat: 43.5178, lon: 5.4495 },
+          { nom: "Lycée Paul Langevin — Martigues", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Martigues", addr: "Chemin de Canto-Perdrix, 13500 Martigues", lat: 43.4125, lon: 5.0565 },
+          { nom: "Lycée Pasquet — Arles", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Arles", addr: "12 boulevard Émile Combes, 13200 Arles", lat: 43.6738, lon: 4.6295 },
+          { nom: "Lycée Joliot-Curie — Aubagne", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Aubagne", addr: "Avenue des Goums, 13400 Aubagne", lat: 43.2965, lon: 5.5645 },
+          { nom: "Lycée Théodore Aubanel — Avignon (Statut scolaire & GRETA-CFA Vaucluse)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "84", ville: "Avignon", addr: "14 rue Palapharnerie, 84000 Avignon", lat: 43.9495, lon: 4.8125 },
+          { nom: "Lycée de l'Arc — Orange", statut: "Public", modalite: "Statut scolaire", dept: "84", ville: "Orange", addr: "789 avenue des Étudiants, 84100 Orange", lat: 44.1325, lon: 4.8155 },
+          { nom: "Lycée des Iscles — Manosque", statut: "Public", modalite: "Statut scolaire", dept: "04", ville: "Manosque", addr: "Allée Alphonse Daudet, 04100 Manosque", lat: 43.8285, lon: 5.7915 },
+          { nom: "Lycée Aristide Briand — Gap", statut: "Public", modalite: "Statut scolaire", dept: "05", ville: "Gap", addr: "11 avenue Guillaume Farel, 05000 Gap", lat: 44.5605, lon: 6.0805 },
+          { nom: "Lycée Privé Charles Péguy — Marseille 6e", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "13", ville: "Marseille", addr: "45 rue Saint-Jacques, 13006 Marseille", lat: 43.2882, lon: 5.3775 },
+          { nom: "Lycée Privé Sainte-Marie La Bastide — Marseille 13e", statut: "Privé", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "110 boulevard Madeleine Rémusat, 13013 Marseille", lat: 43.3292, lon: 5.4175 },
+          { nom: "Lycée Privé Saint-Jean — Salon-de-Provence", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "13", ville: "Salon-de-Provence", addr: "123 boulevard de la République, 13300 Salon-de-Provence", lat: 43.6415, lon: 5.0955 },
+          { nom: "Lycée Privé Saint-Vincent-de-Paul — Avignon", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "84", ville: "Avignon", addr: "23 boulevard Saint-Michel, 84000 Avignon", lat: 43.9435, lon: 4.8095 },
+          { nom: "Centres privés Pigier & IFC (Marseille, Aix-en-Provence, Avignon)", statut: "Privé", modalite: "Statut scolaire & Alternance", dept: "13", ville: "Marseille", addr: "18 rue Saint-Saëns, 13001 Marseille", lat: 43.2938, lon: 5.3745 }
+        ]
+      },
+      {
+        id: "bts-gpme",
+        categorie: "gestion",
+        typeFilter: "BTS",
+        nom: "BTS Gestion de la PME (GPME)",
+        diplomeDuree: "BTS • 2 ans",
+        resume: "Seconder le dirigeant d'une PME dans la gestion administrative, commerciale, comptable, financière et des ressources humaines.",
+        debouches: [
+          "Assistant(e) de gestion de PME",
+          "Chargé(e) de gestion administrative et RH",
+          "Office manager junior"
+        ],
+        coherence: 10,
+        accessibilite: 9,
+        vigilance: "Très fort maillage dans les 4 départements : en statut scolaire dans 13 lycées publics, et en alternance via FORPRO PACA (dont Vitrolles, Aix, Marseille, Avignon, Gap) et les UFA privées.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/bts-gestion-de-la-pme",
+        ecoles: [
+          { nom: "Lycée polyvalent Jean Monnet — Vitrolles (via GRETA-CFA Provence / FORPRO PACA)", statut: "Public", modalite: "Alternance (FORPRO PACA)", dept: "13", ville: "Vitrolles", addr: "Avenue Jean Monnet, 13127 Vitrolles", lat: 43.4515, lon: 5.2465 },
+          { nom: "Lycée Émile Zola — Aix-en-Provence (Statut scolaire & GRETA-CFA Provence)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "13", ville: "Aix-en-Provence", addr: "34 avenue de l'Arc de Meyran, 13100 Aix-en-Provence", lat: 43.5178, lon: 5.4495 },
+          { nom: "Lycée Marie Curie — Marseille 5e", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "16 boulevard Jeanne d'Arc, 13005 Marseille", lat: 43.2935, lon: 5.3988 },
+          { nom: "Lycée Saint-Exupéry — Marseille 15e", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "529 chemin de la Madrague-Ville, 13015 Marseille", lat: 43.3442, lon: 5.3605 },
+          { nom: "Lycée Denis Diderot — Marseille 13e (via GRETA-CFA Marseille Méditerranée)", statut: "Public", modalite: "Alternance (FORPRO PACA)", dept: "13", ville: "Marseille", addr: "23 boulevard Laveran, 13013 Marseille", lat: 43.3325, lon: 5.4055 },
+          { nom: "Lycée Arthur Rimbaud — Istres", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Istres", addr: "11 chemin de Tivoli, 13800 Istres", lat: 43.5085, lon: 4.9925 },
+          { nom: "Lycée Lurçat — Martigues", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Martigues", addr: "Avenue du Docteur Fleming, 13500 Martigues", lat: 43.4112, lon: 5.0525 },
+          { nom: "Lycée Adam de Craponne — Salon-de-Provence", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Salon-de-Provence", addr: "361 rue Roger Salengro, 13300 Salon-de-Provence", lat: 43.6385, lon: 5.0915 },
+          { nom: "Lycée Montmajour — Arles", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Arles", addr: "33 avenue de la Libération, 13200 Arles", lat: 43.6712, lon: 4.6345 },
+          { nom: "Lycée Joliot-Curie — Aubagne", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Aubagne", addr: "Avenue des Goums, 13400 Aubagne", lat: 43.2965, lon: 5.5645 },
+          { nom: "Lycée Théodore Aubanel — Avignon (Statut scolaire & GRETA-CFA Vaucluse)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "84", ville: "Avignon", addr: "14 rue Palapharnerie, 84000 Avignon", lat: 43.9495, lon: 4.8125 },
+          { nom: "Lycée Jean-Henri Fabre — Carpentras", statut: "Public", modalite: "Statut scolaire", dept: "84", ville: "Carpentras", addr: "267 avenue Jean-Henri Fabre, 84200 Carpentras", lat: 44.0512, lon: 5.0545 },
+          { nom: "Lycée Ismaël Dauphin — Cavaillon", statut: "Public", modalite: "Statut scolaire", dept: "84", ville: "Cavaillon", addr: "445 avenue des Taillades, 84300 Cavaillon", lat: 43.8355, lon: 5.0415 },
+          { nom: "Lycée Val de Durance — Pertuis", statut: "Public", modalite: "Statut scolaire", dept: "84", ville: "Pertuis", addr: "Route d'Ansouis, 84120 Pertuis", lat: 43.6965, lon: 5.5015 },
+          { nom: "Lycée Alexandra David-Néel — Digne-les-Bains", statut: "Public", modalite: "Statut scolaire", dept: "04", ville: "Digne-les-Bains", addr: "2 avenue du Souvenir Français, 04000 Digne-les-Bains", lat: 44.0885, lon: 6.2282 },
+          { nom: "Lycée Aristide Briand — Gap (Statut scolaire & GRETA-CFA Alpes Provence)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "05", ville: "Gap", addr: "11 avenue Guillaume Farel, 05000 Gap", lat: 44.5605, lon: 6.0805 },
+          { nom: "Lycée Privé Célony — Aix-en-Provence", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "13", ville: "Aix-en-Provence", addr: "2385 route d'Avignon, 13090 Aix-en-Provence", lat: 43.5485, lon: 5.4245 },
+          { nom: "Lycée Privé Charles Péguy — Marseille 6e", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "13", ville: "Marseille", addr: "45 rue Saint-Jacques, 13006 Marseille", lat: 43.2882, lon: 5.3775 },
+          { nom: "Lycée Privé Jeanne Perrimond — Marseille 7e", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "13", ville: "Marseille", addr: "284 rue d'Endoume, 13007 Marseille", lat: 43.2845, lon: 5.3615 },
+          { nom: "Lycée Privé Sévigné — Marseille 13e", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "13", ville: "Marseille", addr: "112 avenue de Saint-Just, 13013 Marseille", lat: 43.3185, lon: 5.4055 },
+          { nom: "Lycée Privé Saint-Vincent-de-Paul — Avignon", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "84", ville: "Avignon", addr: "23 boulevard Saint-Michel, 84000 Avignon", lat: 43.9435, lon: 4.8095 },
+          { nom: "Écoles privées Pigier & IFC (Marseille, Aix-en-Provence, Avignon)", statut: "Privé", modalite: "Statut scolaire & Alternance", dept: "13", ville: "Aix-en-Provence", addr: "15 rue des Cordeliers, 13100 Aix-en-Provence", lat: 43.5295, lon: 5.4465 }
+        ]
+      },
+      {
+        id: "bts-sam",
+        categorie: "gestion",
+        typeFilter: "BTS",
+        nom: "BTS Support à l'Action Managériale (SAM)",
+        diplomeDuree: "BTS • 2 ans",
+        resume: "Assister un ou plusieurs managers : coordination de projets, gestion des ressources humaines, communication interne/externe et relations internationales.",
+        debouches: [
+          "Assistant(e) manager / assistant(e) de direction",
+          "Chargé(e) de recrutement ou de formation RH",
+          "Coordinateur(trice) administratif(ve) et de projet"
+        ],
+        coherence: 10,
+        accessibilite: 9,
+        vigilance: "Très apprécié des élèves ayant suivi l'enseignement spécifique RHC ; deux langues vivantes travaillées en contexte professionnel.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/bts-support-a-l-action-manageriale",
+        ecoles: [
+          { nom: "Lycée Marie Curie — Marseille 5e", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "16 boulevard Jeanne d'Arc, 13005 Marseille", lat: 43.2935, lon: 5.3988 },
+          { nom: "Lycée Montgrand — Marseille 6e", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "13 rue Montgrand, 13006 Marseille", lat: 43.2912, lon: 5.3778 },
+          { nom: "Lycée Saint-Charles — Marseille 1er", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "30 rue de la Croix-de-Régnier, 13004 Marseille", lat: 43.3018, lon: 5.3945 },
+          { nom: "Lycée Jean Perrin — Marseille 10e (via GRETA-CFA Marseille Méditerranée)", statut: "Public", modalite: "Alternance (FORPRO PACA)", dept: "13", ville: "Marseille", addr: "74 rue Verdillon, 13010 Marseille", lat: 43.2775, lon: 5.4242 },
+          { nom: "Lycée Émile Zola — Aix-en-Provence (Statut scolaire & GRETA-CFA Provence)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "13", ville: "Aix-en-Provence", addr: "34 avenue de l'Arc de Meyran, 13100 Aix-en-Provence", lat: 43.5178, lon: 5.4495 },
+          { nom: "Lycée Pasquet — Arles", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Arles", addr: "12 boulevard Émile Combes, 13200 Arles", lat: 43.6738, lon: 4.6295 },
+          { nom: "Lycée Théodore Aubanel — Avignon (Statut scolaire & GRETA-CFA Vaucluse)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "84", ville: "Avignon", addr: "14 rue Palapharnerie, 84000 Avignon", lat: 43.9495, lon: 4.8125 },
+          { nom: "Lycée Dominique Villars — Gap", statut: "Public", modalite: "Statut scolaire", dept: "05", ville: "Gap", addr: "1 place de Verdun, 05000 Gap", lat: 44.5588, lon: 6.0825 },
+          { nom: "Lycée Privé Célony — Aix-en-Provence", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "13", ville: "Aix-en-Provence", addr: "2385 route d'Avignon, 13090 Aix-en-Provence", lat: 43.5485, lon: 5.4245 },
+          { nom: "Lycée Privé Saint-Joseph — Marseille", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "13", ville: "Marseille", addr: "103 avenue du Prado, 13008 Marseille", lat: 43.2785, lon: 5.3875 },
+          { nom: "Lycée Privé Sévigné — Marseille 13e", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "13", ville: "Marseille", addr: "112 avenue de Saint-Just, 13013 Marseille", lat: 43.3185, lon: 5.4055 },
+          { nom: "Lycée Privé Saint-Joseph — Avignon", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "84", ville: "Avignon", addr: "62 rue des Lices, 84000 Avignon", lat: 43.9455, lon: 4.8115 }
+        ]
+      },
+      {
+        id: "bts-banque-pi-cjn",
+        categorie: "gestion",
+        typeFilter: "BTS",
+        nom: "BTS Banque, BTS Professions Immobilières (PI) & BTS Collaborateur Juriste Notarial (CJN)",
+        diplomeDuree: "BTS • 2 ans",
+        resume: "Gérer un portefeuille clients en banque, administrer des biens immobiliers (transaction, syndic, gestion locative) ou rédiger des actes juridiques en étude notariale.",
+        debouches: [
+          "Conseiller(ère) clientèle banque",
+          "Négociateur(trice) immobilier / gestionnaire de copropriété",
+          "Collaborateur(trice) juriste notarial (clerc de notaire)"
+        ],
+        coherence: 9,
+        accessibilite: 8,
+        vigilance: "Forte implantation en alternance via FORPRO PACA (Aubagne, Aix, Orange, Carpentras), CFA Banque, INFN et lycées privés sous contrat.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/bts-banque-conseiller-de-clientele-particuliers",
+        ecoles: [
+          { nom: "Lycée Périer — Marseille 8e (BTS Professions Immobilières & BTS Collaborateur Juriste Notarial)", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "270 rue Paradis, 13008 Marseille", lat: 43.2825, lon: 5.3835 },
+          { nom: "Lycée Joliot-Curie — Aubagne (BTS Banque via GRETA-CFA Provence / FORPRO PACA)", statut: "Public", modalite: "Alternance (FORPRO PACA)", dept: "13", ville: "Aubagne", addr: "Avenue des Goums, 13400 Aubagne", lat: 43.2965, lon: 5.5645 },
+          { nom: "Lycée Émile Zola — Aix-en-Provence (BTS Banque via GRETA-CFA Provence / FORPRO PACA)", statut: "Public", modalite: "Alternance (FORPRO PACA)", dept: "13", ville: "Aix-en-Provence", addr: "34 avenue de l'Arc de Meyran, 13100 Aix-en-Provence", lat: 43.5178, lon: 5.4495 },
+          { nom: "Lycée Victor Hugo — Carpentras (BTS Professions Immobilières — S & GRETA-CFA Vaucluse)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "84", ville: "Carpentras", addr: "110 avenue Victor Hugo, 84200 Carpentras", lat: 44.0535, lon: 5.0495 },
+          { nom: "Lycée Théodore Aubanel — Avignon (BTS Collaborateur Juriste Notarial)", statut: "Public", modalite: "Statut scolaire", dept: "84", ville: "Avignon", addr: "14 rue Palapharnerie, 84000 Avignon", lat: 43.9495, lon: 4.8125 },
+          { nom: "Lycée de l'Arc — Orange (BTS Banque via GRETA-CFA Vaucluse / FORPRO PACA)", statut: "Public", modalite: "Alternance (FORPRO PACA)", dept: "84", ville: "Orange", addr: "789 avenue des Étudiants, 84100 Orange", lat: 44.1325, lon: 4.8155 },
+          { nom: "Lycée Privé Charles Péguy — Marseille 6e (BTS PI / Banque / CJN)", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "13", ville: "Marseille", addr: "45 rue Saint-Jacques, 13006 Marseille", lat: 43.2882, lon: 5.3775 },
+          { nom: "Lycée Privé Saint-Jean — Salon-de-Provence (BTS PI & BTS CJN)", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "13", ville: "Salon-de-Provence", addr: "123 boulevard de la République, 13300 Salon-de-Provence", lat: 43.6415, lon: 5.0955 },
+          { nom: "Lycée Privé Célony — Aix-en-Provence (BTS Professions Immobilières)", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "13", ville: "Aix-en-Provence", addr: "2385 route d'Avignon, 13090 Aix-en-Provence", lat: 43.5485, lon: 5.4245 },
+          { nom: "CFA Banque PACA & Institut National des Formations Notariales (INFN) — Marseille / Aix / Avignon", statut: "Privé", modalite: "Alternance (CFA de branche)", dept: "13", ville: "Marseille", addr: "16 place Général de Gaulle, 13001 Marseille", lat: 43.2952, lon: 5.3765 }
+        ]
+      },
+      {
+        id: "bts-sio-ciel",
+        categorie: "gestion",
+        typeFilter: "BTS",
+        nom: "BTS Services Informatiques aux Organisations (SIO) & BTS Cybersécurité, Informatique et Réseaux (CIEL)",
+        diplomeDuree: "BTS • 2 ans",
+        resume: "Administrer les réseaux et la cybersécurité (SIO option SISR / CIEL) ou concevoir et développer des solutions logicielles de gestion (SIO option SLAM).",
+        debouches: [
+          "Technicien(ne) systèmes, réseaux et cybersécurité",
+          "Développeur(se) d'applications informatiques",
+          "Analyste d'exploitation / support informatique"
+        ],
+        coherence: 8,
+        accessibilite: 8,
+        vigilance: "Poursuite logique après l'enseignement spécifique SIG ; nombreuses places en statut scolaire et en alternance via FORPRO PACA et UFA privées.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/bts-services-informatiques-aux-organisations-option-a-solutions-d-infrastructure-systemes-et-reseaux",
+        ecoles: [
+          { nom: "Lycée Marie Curie — Marseille 5e (BTS SIO)", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "16 boulevard Jeanne d'Arc, 13005 Marseille", lat: 43.2935, lon: 5.3988 },
+          { nom: "Lycée Victor Hugo — Marseille 3e (BTS SIO)", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "2 boulevard Camille Flammarion, 13001 Marseille", lat: 43.3032, lon: 5.3885 },
+          { nom: "Lycée Jean Perrin — Marseille 10e (BTS SIO en alternance & BTS CIEL S/A — GRETA-CFA)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "13", ville: "Marseille", addr: "74 rue Verdillon, 13010 Marseille", lat: 43.2775, lon: 5.4242 },
+          { nom: "Lycée Vauvenargues — Aix-en-Provence (BTS SIO en alternance & BTS CIEL S/A — GRETA-CFA)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "13", ville: "Aix-en-Provence", addr: "60 boulevard Carnot, 13100 Aix-en-Provence", lat: 43.5275, lon: 5.4565 },
+          { nom: "Lycée Théodore Aubanel — Avignon (BTS SIO — S & GRETA-CFA Vaucluse)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "84", ville: "Avignon", addr: "14 rue Palapharnerie, 84000 Avignon", lat: 43.9495, lon: 4.8125 },
+          { nom: "Lycée Philippe de Girard — Avignon (BTS CIEL — S & GRETA-CFA Vaucluse)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "84", ville: "Avignon", addr: "138 avenue de Tarascon, 84000 Avignon", lat: 43.9355, lon: 4.8015 },
+          { nom: "Lycée Pierre-Gilles de Gennes — Digne-les-Bains (BTS CIEL)", statut: "Public", modalite: "Statut scolaire", dept: "04", ville: "Digne-les-Bains", addr: "13 avenue du Maréchal Leclerc, 04000 Digne-les-Bains", lat: 44.0898, lon: 6.2325 },
+          { nom: "Lycée Dominique Villars — Gap (BTS SIO)", statut: "Public", modalite: "Statut scolaire", dept: "05", ville: "Gap", addr: "1 place de Verdun, 05000 Gap", lat: 44.5588, lon: 6.0825 },
+          { nom: "Lycée Privé Charles Péguy — Marseille 6e (BTS SIO)", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "13", ville: "Marseille", addr: "45 rue Saint-Jacques, 13006 Marseille", lat: 43.2882, lon: 5.3775 },
+          { nom: "Lycée Privé Saint-Jean-Baptiste de La Salle — Avignon (BTS SIO & BTS CIEL)", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "84", ville: "Avignon", addr: "14 rue Notre-Dame des 7 Douleurs, 84000 Avignon", lat: 43.9515, lon: 4.8112 },
+          { nom: "Écoles supérieures privées ESGI / IPSSI / Nextech (Marseille, Aix, Pertuis, Avignon)", statut: "Privé", modalite: "Alternance", dept: "84", ville: "Pertuis", addr: "180 rue Philippe de Girard, 84120 Pertuis", lat: 43.6885, lon: 5.4985 }
+        ]
+      },
+      {
+        id: "dcg",
+        categorie: "gestion",
+        typeFilter: "LICENCE",
+        nom: "Diplôme de Comptabilité et de Gestion (DCG)",
+        diplomeDuree: "Diplôme d'État (Grade Licence) • 3 ans",
+        resume: "Premier palier de la filière de l'expertise comptable : comptabilité approfondie, droit des sociétés, droit fiscal, finance d'entreprise et contrôle de gestion.",
+        debouches: [
+          "Collaborateur(trice) confirmé(e) en cabinet d'expertise comptable",
+          "Contrôleur(se) de gestion / auditeur(trice) junior",
+          "Poursuite en DSCG (Master) vers le diplôme d'Expert-Comptable"
+        ],
+        coherence: 9,
+        accessibilite: 6,
+        vigilance: "Rythme soutenu (13 épreuves nationales) : très adapté aux bons dossiers STMG spécialité Gestion et Finance.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/diplome-de-comptabilite-et-de-gestion",
+        ecoles: [
+          { nom: "Lycée Jean Perrin — Marseille 10e", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "74 rue Verdillon, 13010 Marseille", lat: 43.2775, lon: 5.4242 },
+          { nom: "Lycée Émile Zola — Aix-en-Provence", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Aix-en-Provence", addr: "34 avenue de l'Arc de Meyran, 13100 Aix-en-Provence", lat: 43.5178, lon: 5.4495 },
+          { nom: "Lycée Théodore Aubanel — Avignon", statut: "Public", modalite: "Statut scolaire", dept: "84", ville: "Avignon", addr: "14 rue Palapharnerie, 84000 Avignon", lat: 43.9495, lon: 4.8125 },
+          { nom: "Lycée Privé Charles Péguy — Marseille 6e", statut: "Privé", modalite: "Statut scolaire & Alternance", dept: "13", ville: "Marseille", addr: "45 rue Saint-Jacques, 13006 Marseille", lat: 43.2882, lon: 5.3775 },
+          { nom: "Lycée Privé Saint-Vincent-de-Paul — Avignon", statut: "Privé", modalite: "Statut scolaire & Alternance", dept: "84", ville: "Avignon", addr: "23 boulevard Saint-Michel, 84000 Avignon", lat: 43.9435, lon: 4.8095 }
+        ]
+      },
+
+      // ==================== 2. COMMERCE ET MARKETING ====================
+      {
+        id: "but-tc",
+        categorie: "commerce",
+        typeFilter: "BUT",
+        nom: "BUT Techniques de Commercialisation (TC)",
+        diplomeDuree: "BUT • 3 ans (Grade Licence)",
+        resume: "Maîtriser le marketing opérationnel et digital, la négociation-vente, la relation client, le e-commerce et la stratégie commerciale.",
+        debouches: [
+          "Chef(fe) de produit junior / chargé(e) de marketing digital",
+          "Responsable commercial(e) / chargé(e) d'affaires",
+          "Category manager / e-merchandiser"
+        ],
+        coherence: 10,
+        accessibilite: 7,
+        vigilance: "Très prisé par les STMG Mercatique : implanté à Aix-en-Provence, Marseille et Avignon avec alternance possible dès la 2e année.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/but-techniques-de-commercialisation-parcours-marketing-digital-e-business-et-entrepreneuriat",
+        ecoles: [
+          { nom: "IUT d'Aix-Marseille — Site d'Aix-en-Provence (Gaston Berger)", statut: "Public", modalite: "Statut scolaire & Alternance (dès la 2e année)", dept: "13", ville: "Aix-en-Provence", addr: "413 avenue Gaston Berger, 13100 Aix-en-Provence", lat: 43.5162, lon: 5.4485 },
+          { nom: "IUT d'Aix-Marseille — Site de Marseille Saint-Jérôme", statut: "Public", modalite: "Statut scolaire & Alternance (dès la 2e année)", dept: "13", ville: "Marseille", addr: "142 traverse Charles Susini, 13013 Marseille", lat: 43.3385, lon: 5.4112 },
+          { nom: "IUT d'Avignon — Campus Jean-Henri Fabre", statut: "Public", modalite: "Statut scolaire & Alternance (dès la 2e année)", dept: "84", ville: "Avignon", addr: "337 chemin des Meinajaries, 84911 Avignon", lat: 43.9112, lon: 4.8855 }
+        ]
+      },
+      {
+        id: "but-mmi",
+        categorie: "commerce",
+        typeFilter: "BUT",
+        nom: "BUT Métiers du Multimédia et de l'Internet (MMI)",
+        diplomeDuree: "BUT • 3 ans (Grade Licence)",
+        resume: "Concevoir des sites web, des contenus audiovisuels, du design graphique et des stratégies de communication numérique et réseaux sociaux.",
+        debouches: [
+          "Chef(fe) de projet web / digital",
+          "UX/UI designer / intégrateur(trice) web",
+          "Social media manager / créateur(trice) de contenus multimédias"
+        ],
+        coherence: 8,
+        accessibilite: 6,
+        vigilance: "Très demandé à l'IUT d'Aix-Marseille (site d'Arles) : joindre un portfolio ou valoriser ses projets numériques personnels dans le projet motivé.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/but-metiers-du-multimedia-et-de-l-internet-parcours-strategie-de-communication-numerique-et-design-d-experience",
+        ecoles: [
+          { nom: "IUT d'Aix-Marseille — Site d'Arles", statut: "Public", modalite: "Statut scolaire & Alternance (dès la 2e année)", dept: "13", ville: "Arles", addr: "Rue Raoul Follereau, 13200 Arles", lat: 43.6715, lon: 4.6335 }
+        ]
+      },
+      {
+        id: "but-infocom",
+        categorie: "commerce",
+        typeFilter: "BUT",
+        nom: "BUT Information-Communication",
+        diplomeDuree: "BUT • 3 ans (Grade Licence)",
+        resume: "Piloter la communication des organisations (interne, externe, événementielle), les relations presse, les médias ou la gestion de l'information.",
+        debouches: [
+          "Chargé(e) de communication / relations publics",
+          "Community manager / attaché(e) de presse",
+          "Chargé(e) de veille et documentation"
+        ],
+        coherence: 8,
+        accessibilite: 6,
+        vigilance: "Proposé sur le site d'Aix-en-Provence (parcours Communication des organisations, Métiers du livre...) : excellente maîtrise de l'expression écrite attendue.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/but-information-communication-parcours-communication-des-organisations",
+        ecoles: [
+          { nom: "IUT d'Aix-Marseille — Site d'Aix-en-Provence (Gaston Berger)", statut: "Public", modalite: "Statut scolaire & Alternance (en 3e année)", dept: "13", ville: "Aix-en-Provence", addr: "413 avenue Gaston Berger, 13100 Aix-en-Provence", lat: 43.5162, lon: 5.4485 }
+        ]
+      },
+      {
+        id: "bts-mco",
+        categorie: "commerce",
+        typeFilter: "BTS",
+        nom: "BTS Management Commercial Opérationnel (MCO)",
+        diplomeDuree: "BTS • 2 ans",
+        resume: "Gérer et développer une unité commerciale physique ou à distance (magasin, agence, site marchand) : animation de l'offre, gestion des ventes et management d'équipe.",
+        debouches: [
+          "Manager de rayon / adjoint(e) de directeur de magasin",
+          "Responsable d'unité commerciale ou e-commerce",
+          "Chargé(e) de clientèle"
+        ],
+        coherence: 10,
+        accessibilite: 9,
+        vigilance: "L'un des BTS les plus accessibles : 18 lycées publics dans les 4 départements (dont Jean Monnet à Vitrolles en S et A via FORPRO PACA) + large offre privée.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/bts-management-commercial-operationnel",
+        ecoles: [
+          { nom: "Lycée polyvalent Jean Monnet — Vitrolles (Statut scolaire & GRETA-CFA Provence / FORPRO PACA)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "13", ville: "Vitrolles", addr: "Avenue Jean Monnet, 13127 Vitrolles", lat: 43.4515, lon: 5.2465 },
+          { nom: "Lycée professionnel Colbert — Marseille 7e (Statut scolaire & GRETA-CFA Marseille Méditerranée)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "13", ville: "Marseille", addr: "11 rue Capitaine Dessemond, 13007 Marseille", lat: 43.2855, lon: 5.3605 },
+          { nom: "Lycée Montgrand — Marseille 6e", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "13 rue Montgrand, 13006 Marseille", lat: 43.2912, lon: 5.3778 },
+          { nom: "Lycée Victor Hugo — Marseille 3e", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "2 boulevard Camille Flammarion, 13001 Marseille", lat: 43.3032, lon: 5.3885 },
+          { nom: "Lycée Marcel Pagnol — Marseille 10e", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "115 boulevard de Saint-Loup, 13010 Marseille", lat: 43.2802, lon: 5.4395 },
+          { nom: "Lycée Saint-Exupéry — Marseille 15e", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "529 chemin de la Madrague-Ville, 13015 Marseille", lat: 43.3442, lon: 5.3605 },
+          { nom: "Lycée Émile Zola — Aix-en-Provence", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Aix-en-Provence", addr: "34 avenue de l'Arc de Meyran, 13100 Aix-en-Provence", lat: 43.5178, lon: 5.4495 },
+          { nom: "Lycée Arthur Rimbaud — Istres (Statut scolaire & GRETA-CFA Provence)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "13", ville: "Istres", addr: "11 chemin de Tivoli, 13800 Istres", lat: 43.5085, lon: 4.9925 },
+          { nom: "Lycée Lurçat — Martigues", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Martigues", addr: "Avenue du Docteur Fleming, 13500 Martigues", lat: 43.4112, lon: 5.0525 },
+          { nom: "Lycée Adam de Craponne — Salon-de-Provence", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Salon-de-Provence", addr: "361 rue Roger Salengro, 13300 Salon-de-Provence", lat: 43.6385, lon: 5.0915 },
+          { nom: "Lycée Pasquet — Arles", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Arles", addr: "12 boulevard Émile Combes, 13200 Arles", lat: 43.6738, lon: 4.6295 },
+          { nom: "Lycée Joliot-Curie — Aubagne", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Aubagne", addr: "Avenue des Goums, 13400 Aubagne", lat: 43.2965, lon: 5.5645 },
+          { nom: "Lycée Théodore Aubanel — Avignon (Statut scolaire & GRETA-CFA Vaucluse)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "84", ville: "Avignon", addr: "14 rue Palapharnerie, 84000 Avignon", lat: 43.9495, lon: 4.8125 },
+          { nom: "Lycée Victor Hugo — Carpentras", statut: "Public", modalite: "Statut scolaire", dept: "84", ville: "Carpentras", addr: "110 avenue Victor Hugo, 84200 Carpentras", lat: 44.0535, lon: 5.0495 },
+          { nom: "Lycée de l'Arc — Orange", statut: "Public", modalite: "Statut scolaire", dept: "84", ville: "Orange", addr: "789 avenue des Étudiants, 84100 Orange", lat: 44.1325, lon: 4.8155 },
+          { nom: "Lycée Ismaël Dauphin — Cavaillon", statut: "Public", modalite: "Statut scolaire", dept: "84", ville: "Cavaillon", addr: "445 avenue des Taillades, 84300 Cavaillon", lat: 43.8355, lon: 5.0415 },
+          { nom: "Lycée des Iscles — Manosque", statut: "Public", modalite: "Statut scolaire", dept: "04", ville: "Manosque", addr: "Allée Alphonse Daudet, 04100 Manosque", lat: 43.8285, lon: 5.7915 },
+          { nom: "Lycée Aristide Briand — Gap", statut: "Public", modalite: "Statut scolaire", dept: "05", ville: "Gap", addr: "11 avenue Guillaume Farel, 05000 Gap", lat: 44.5605, lon: 6.0805 },
+          { nom: "Lycée Privé Célony — Aix-en-Provence", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "13", ville: "Aix-en-Provence", addr: "2385 route d'Avignon, 13090 Aix-en-Provence", lat: 43.5485, lon: 5.4245 },
+          { nom: "Lycée Privé Saint-Jean — Salon-de-Provence", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "13", ville: "Salon-de-Provence", addr: "123 boulevard de la République, 13300 Salon-de-Provence", lat: 43.6415, lon: 5.0955 },
+          { nom: "Lycée Privé Jeanne Perrimond / Sévigné / Marie Gasquet / N.-D. de Sion — Marseille", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "13", ville: "Marseille", addr: "284 rue d'Endoume, 13007 Marseille", lat: 43.2845, lon: 5.3615 },
+          { nom: "Lycée Privé Saint-Vincent-de-Paul & Saint-Joseph — Avignon", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "84", ville: "Avignon", addr: "23 boulevard Saint-Michel, 84000 Avignon", lat: 43.9435, lon: 4.8095 },
+          { nom: "Centres privés Pigier, IFC, ESARC, Maestris & Vidal (Marseille, Aix, Avignon)", statut: "Privé", modalite: "Statut scolaire & Alternance", dept: "13", ville: "Marseille", addr: "18 rue Saint-Saëns, 13001 Marseille", lat: 43.2938, lon: 5.3745 }
+        ]
+      },
+      {
+        id: "bts-ndrc",
+        categorie: "commerce",
+        typeFilter: "BTS",
+        nom: "BTS Négociation et Digitalisation de la Relation Client (NDRC)",
+        diplomeDuree: "BTS • 2 ans",
+        resume: "Prospecter, négocier et fidéliser des clients sur le terrain, à distance et via les outils digitaux (réseaux sociaux, e-commerce, CRM).",
+        debouches: [
+          "Commercial(e) BtoB ou BtoC / business developer",
+          "Chargé(e) d'affaires / animateur(trice) de réseau",
+          "Téléconseiller(ère) / e-commercial(e)"
+        ],
+        coherence: 10,
+        accessibilite: 9,
+        vigilance: "Très tourné vers l'action commerciale terrain et le digital : 12 lycées publics dans les 4 départements (dont alternance FORPRO PACA à Jean Perrin et René Char) + UFA privées.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/bts-negociation-et-digitalisation-de-la-relation-client",
+        ecoles: [
+          { nom: "Lycée Périer — Marseille 8e", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "270 rue Paradis, 13008 Marseille", lat: 43.2825, lon: 5.3835 },
+          { nom: "Lycée Saint-Exupéry — Marseille 15e", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "529 chemin de la Madrague-Ville, 13015 Marseille", lat: 43.3442, lon: 5.3605 },
+          { nom: "Lycée Jean Perrin — Marseille 10e (via GRETA-CFA Marseille Méditerranée)", statut: "Public", modalite: "Alternance (FORPRO PACA)", dept: "13", ville: "Marseille", addr: "74 rue Verdillon, 13010 Marseille", lat: 43.2775, lon: 5.4242 },
+          { nom: "Lycée Émile Zola — Aix-en-Provence", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Aix-en-Provence", addr: "34 avenue de l'Arc de Meyran, 13100 Aix-en-Provence", lat: 43.5178, lon: 5.4495 },
+          { nom: "Lycée Paul Langevin — Martigues", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Martigues", addr: "Chemin de Canto-Perdrix, 13500 Martigues", lat: 43.4125, lon: 5.0565 },
+          { nom: "Lycée Montmajour — Arles", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Arles", addr: "33 avenue de la Libération, 13200 Arles", lat: 43.6712, lon: 4.6345 },
+          { nom: "Lycée René Char — Avignon (Statut scolaire & GRETA-CFA Vaucluse)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "84", ville: "Avignon", addr: "45 avenue de Saint-Ruf, 84000 Avignon", lat: 43.9368, lon: 4.8085 },
+          { nom: "Lycée Jean-Henri Fabre — Carpentras", statut: "Public", modalite: "Statut scolaire", dept: "84", ville: "Carpentras", addr: "267 avenue Jean-Henri Fabre, 84200 Carpentras", lat: 44.0512, lon: 5.0545 },
+          { nom: "Lycée Alexandre Dumas — Cavaillon", statut: "Public", modalite: "Statut scolaire", dept: "84", ville: "Cavaillon", addr: "235 chemin des Pierres, 84300 Cavaillon", lat: 43.8415, lon: 5.0485 },
+          { nom: "Lycée Val de Durance — Pertuis", statut: "Public", modalite: "Statut scolaire", dept: "84", ville: "Pertuis", addr: "Route d'Ansouis, 84120 Pertuis", lat: 43.6965, lon: 5.5015 },
+          { nom: "Lycée Paul Arène — Sisteron", statut: "Public", modalite: "Statut scolaire", dept: "04", ville: "Sisteron", addr: "Place du Colonel Cabrière, 04200 Sisteron", lat: 44.1955, lon: 5.9435 },
+          { nom: "Lycée Dominique Villars — Gap", statut: "Public", modalite: "Statut scolaire", dept: "05", ville: "Gap", addr: "1 place de Verdun, 05000 Gap", lat: 44.5588, lon: 6.0825 },
+          { nom: "Lycée Privé Saint-Jean — Salon-de-Provence", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "13", ville: "Salon-de-Provence", addr: "123 boulevard de la République, 13300 Salon-de-Provence", lat: 43.6415, lon: 5.0955 },
+          { nom: "Lycée Privé Célony — Aix-en-Provence", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "13", ville: "Aix-en-Provence", addr: "2385 route d'Avignon, 13090 Aix-en-Provence", lat: 43.5485, lon: 5.4245 },
+          { nom: "Lycée Privé Charles Péguy & Saint-Joseph — Marseille", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "13", ville: "Marseille", addr: "45 rue Saint-Jacques, 13006 Marseille", lat: 43.2882, lon: 5.3775 },
+          { nom: "Lycée Privé Saint-Vincent-de-Paul — Avignon & Centres Pigier / IFC / ESARC", statut: "Privé", modalite: "Statut scolaire & Alternance", dept: "84", ville: "Avignon", addr: "23 boulevard Saint-Michel, 84000 Avignon", lat: 43.9435, lon: 4.8095 }
+        ]
+      },
+      {
+        id: "bts-ci",
+        categorie: "commerce",
+        typeFilter: "BTS",
+        nom: "BTS Commerce International (CI)",
+        diplomeDuree: "BTS • 2 ans",
+        resume: "Développer les ventes à l'export, gérer les achats à l'import, maîtriser la logistique douanière et négocier en langues étrangères.",
+        debouches: [
+          "Assistant(e) import-export / commercial(e) export",
+          "Gestionnaire des opérations douanières et transit",
+          "Acheteur(se) junior à l'international"
+        ],
+        coherence: 9,
+        accessibilite: 7,
+        vigilance: "Proposé notamment au Lycée international Georges Duby (Luynes/Aix) et au Lycée Périer (Marseille) en statut scolaire ET en alternance via FORPRO PACA.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/bts-commerce-international",
+        ecoles: [
+          { nom: "Lycée international Georges Duby — Luynes / Aix-en-Provence (Statut scolaire & GRETA-CFA Provence)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "13", ville: "Aix-en-Provence (Luynes)", addr: "200 rue Georges Duby, Luynes, 13080 Aix-en-Provence", lat: 43.4755, lon: 5.4185 },
+          { nom: "Lycée Périer — Marseille 8e (Statut scolaire & GRETA-CFA Marseille Méditerranée)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "13", ville: "Marseille", addr: "270 rue Paradis, 13008 Marseille", lat: 43.2825, lon: 5.3835 },
+          { nom: "Lycée Victor Hugo — Marseille 3e", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "2 boulevard Camille Flammarion, 13001 Marseille", lat: 43.3032, lon: 5.3885 },
+          { nom: "Lycée Privé Saint-Vincent-de-Paul — Avignon", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "84", ville: "Avignon", addr: "23 boulevard Saint-Michel, 84000 Avignon", lat: 43.9435, lon: 4.8095 },
+          { nom: "Lycée Privé Sévigné & Écoles privées Pigier / ESARC / Icademie (Marseille & Aix)", statut: "Privé", modalite: "Statut scolaire & Alternance", dept: "13", ville: "Marseille", addr: "112 avenue de Saint-Just, 13013 Marseille", lat: 43.3185, lon: 5.4055 }
+        ]
+      },
+      {
+        id: "bts-communication",
+        categorie: "commerce",
+        typeFilter: "BTS",
+        nom: "BTS Communication",
+        diplomeDuree: "BTS • 2 ans",
+        resume: "Concevoir et mettre en œuvre des campagnes de communication commerciale, institutionnelle, événementielle ou digitale.",
+        debouches: [
+          "Assistant(e) chef de publicité / chargé(e) de communication",
+          "Média-planneur junior / chargé(e) de relations presse",
+          "Community manager"
+        ],
+        coherence: 9,
+        accessibilite: 7,
+        vigilance: "Proposé en statut scolaire et alternance FORPRO PACA à Aix-en-Provence (Paul Cézanne) et Avignon (Frédéric Mistral), ainsi qu'à Périer (Marseille) et dans le privé.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/bts-communication",
+        ecoles: [
+          { nom: "Lycée Paul Cézanne — Aix-en-Provence (Statut scolaire & GRETA-CFA Provence)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "13", ville: "Aix-en-Provence", addr: "26 avenue Jean et Marcel Fontenaille, 13100 Aix-en-Provence", lat: 43.5325, lon: 5.4625 },
+          { nom: "Lycée Périer — Marseille 8e", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "270 rue Paradis, 13008 Marseille", lat: 43.2825, lon: 5.3835 },
+          { nom: "Lycée Frédéric Mistral — Avignon (Statut scolaire & GRETA-CFA Vaucluse)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "84", ville: "Avignon", addr: "Rue d'Annanelle, 84000 Avignon", lat: 43.9465, lon: 4.8015 },
+          { nom: "Lycée Privé Sévigné & Lycée Privé Saint-Charles — Marseille", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "13", ville: "Marseille", addr: "112 avenue de Saint-Just, 13013 Marseille", lat: 43.3185, lon: 5.4055 },
+          { nom: "Lycée Privé Célony (Aix) & Écoles ISCOM / Sup de Pub / IFC Avignon", statut: "Privé", modalite: "Statut scolaire & Alternance", dept: "13", ville: "Aix-en-Provence", addr: "2385 route d'Avignon, 13090 Aix-en-Provence", lat: 43.5485, lon: 5.4245 }
+        ]
+      },
+      {
+        id: "bts-ccst-agro-esthetique",
+        categorie: "commerce",
+        typeFilter: "BTS",
+        nom: "BTS Conseil et Commercialisation de Solutions Techniques (CCST), BTSA TC & BTS Esthétique-Cosmétique",
+        diplomeDuree: "BTS / BTSA • 2 ans",
+        resume: "Allier compétences commerciales et expertise sectorielle : industrie/énergie (CCST), agroalimentaire/vins (BTSA TC) ou cosmétique/parfumerie.",
+        debouches: [
+          "Technico-commercial(e) BtoB (industrie, énergie, agroalimentaire, vins)",
+          "Chargé(e) d'affaires / responsable secteur vente",
+          "Conseiller(ère) / responsable en cosmétique-parfumerie"
+        ],
+        coherence: 8,
+        accessibilite: 9,
+        vigilance: "Forte présence en statut scolaire et en alternance via FORPRO PACA dans les lycées publics de Marseille, Aix, Avignon et Digne.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/bts-conseil-et-commercialisation-de-solutions-techniques",
+        ecoles: [
+          { nom: "Lycée Antonin Artaud — Marseille 13e (BTS CCST — S & GRETA-CFA Marseille Méditerranée)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "13", ville: "Marseille", addr: "25 chemin Notre-Dame de la Consolation, 13013 Marseille", lat: 43.3315, lon: 5.4245 },
+          { nom: "Lycée Vauvenargues — Aix-en-Provence (BTS CCST — S & GRETA-CFA Provence)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "13", ville: "Aix-en-Provence", addr: "60 boulevard Carnot, 13100 Aix-en-Provence", lat: 43.5275, lon: 5.4565 },
+          { nom: "Lycée Philippe de Girard — Avignon (BTS CCST — S & GRETA-CFA Vaucluse)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "84", ville: "Avignon", addr: "138 avenue de Tarascon, 84000 Avignon", lat: 43.9355, lon: 4.8015 },
+          { nom: "Lycée Pierre-Gilles de Gennes — Digne-les-Bains (BTS CCST)", statut: "Public", modalite: "Statut scolaire", dept: "04", ville: "Digne-les-Bains", addr: "13 avenue du Maréchal Leclerc, 04000 Digne-les-Bains", lat: 44.0898, lon: 6.2325 },
+          { nom: "Lycée Agricole François Pétrarque (Avignon) & Lycée Viticole d'Orange (BTSA Technico-Commercial)", statut: "Public", modalite: "Statut scolaire & Alternance", dept: "84", ville: "Avignon", addr: "Route de Marseille, 84140 Avignon", lat: 43.9182, lon: 4.8655 },
+          { nom: "Lycée Maria Casarès — Avignon (BTS Esthétique-Cosmétique — S & GRETA-CFA) & Lycée Colbert — Marseille", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "84", ville: "Avignon", addr: "120 avenue de Tarascon, 84000 Avignon", lat: 43.9365, lon: 4.8025 }
+        ]
+      },
+
+      // ==================== 3. MANAGEMENT (TOUS DOMAINES Y COMPRIS HÔTELLERIE) ====================
+      {
+        id: "but-gaco",
+        categorie: "management",
+        typeFilter: "BUT",
+        nom: "BUT Gestion Administrative et Commerciale des Organisations (GACO)",
+        diplomeDuree: "BUT • 3 ans (Grade Licence)",
+        resume: "Formation polyvalente en management, gestion et commerce avec des parcours dédiés aux arts, à la culture, au sport, au tourisme ou à l'événementiel.",
+        debouches: [
+          "Chargé(e) de projet événementiel, culturel ou sportif",
+          "Assistant(e) manager / responsable administratif et commercial",
+          "Coordinateur(trice) de structure touristique ou associative"
+        ],
+        coherence: 10,
+        accessibilite: 7,
+        vigilance: "Proposé à l'IUT d'Aix-Marseille (site de Digne-les-Bains) avec un fort ancrage management de projets, tourisme, sport et culture.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/but-gestion-administrative-et-commerciale-des-organisations-parcours-management-responsable-de-projets-et-entrepreneuriat",
+        ecoles: [
+          { nom: "IUT d'Aix-Marseille — Site de Digne-les-Bains (GACO & parcours Arts/Culture/Sport/Tourisme)", statut: "Public", modalite: "Statut scolaire & Alternance (dès la 2e année)", dept: "04", ville: "Digne-les-Bains", addr: "19 boulevard Saint-Jean Chrysostome, 04000 Digne-les-Bains", lat: 44.0912, lon: 6.2355 }
+        ]
+      },
+      {
+        id: "but-mlt",
+        categorie: "management",
+        typeFilter: "BUT",
+        nom: "BUT Management de la Logistique et des Transports (MLT)",
+        diplomeDuree: "BUT • 3 ans (Grade Licence)",
+        resume: "Piloter les flux de marchandises et de voyageurs, gérer les entrepôts, organiser le transport multimodal et optimiser la chaîne logistique (Supply Chain).",
+        debouches: [
+          "Responsable d'exploitation transport ou entrepôt",
+          "Approvisionneur(se) / gestionnaire de flux Supply Chain",
+          "Affréteur(se) / agent(e) de transit maritime ou aérien"
+        ],
+        coherence: 9,
+        accessibilite: 8,
+        vigilance: "Secteur stratégique dans les Bouches-du-Rhône (Port de Marseille-Fos, aéroport Marseille-Provence, plateformes de Saint-Martin-de-Crau / Miramas).",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/but-management-de-la-logistique-et-des-transports-parcours-pilotage-de-la-chaine-logistique-globale",
+        ecoles: [
+          { nom: "IUT d'Aix-Marseille — Site d'Aix-en-Provence (Gaston Berger)", statut: "Public", modalite: "Statut scolaire & Alternance (dès la 2e année)", dept: "13", ville: "Aix-en-Provence", addr: "413 avenue Gaston Berger, 13100 Aix-en-Provence", lat: 43.5162, lon: 5.4485 }
+        ]
+      },
+      {
+        id: "bts-mhr",
+        categorie: "management",
+        typeFilter: "BTS",
+        nom: "BTS Management en Hôtellerie-Restauration (MHR)",
+        diplomeDuree: "BTS • 2 ans (precedé d'une mise à niveau MAN si issu de STMG)",
+        resume: "Gérer et manager une unité d'hôtellerie, de restauration ou d'hébergement : management d'équipe, gestion financière, marketing hôtelier et qualité de service.",
+        debouches: [
+          "Assistant(e) directeur(trice) d'hôtel ou de restaurant",
+          "Responsable d'hébergement / gouvernant(e) général(e)",
+          "Manager en restauration collective ou événementielle"
+        ],
+        coherence: 8,
+        accessibilite: 8,
+        vigilance: "Pour les bacheliers STMG (non issus de STHR), l'accès passe par une année de Mise à Niveau (MAN) proposée dans les lycées hôteliers publics et privés.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/bts-management-en-hotellerie-restauration-option-a-management-d-unite-de-restauration",
+        ecoles: [
+          { nom: "Lycée hôtelier Bonneveine — Marseille 8e (Statut scolaire & GRETA-CFA Marseille Méditerranée)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "13", ville: "Marseille", addr: "114 avenue Zenatti, 13008 Marseille", lat: 43.2495, lon: 5.3825 },
+          { nom: "Lycée professionnel Brise-Lames — Martigues", statut: "Public", modalite: "Statut scolaire & Alternance", dept: "13", ville: "Martigues", addr: "Allée de la Méditerranée, 13500 Martigues", lat: 43.3985, lon: 5.0445 },
+          { nom: "Lycée hôtelier Alexandre Dumas — Cavaillon (Statut scolaire & GRETA-CFA Vaucluse)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "84", ville: "Cavaillon", addr: "235 chemin des Pierres, 84300 Cavaillon", lat: 43.8415, lon: 5.0485 },
+          { nom: "Lycée Alpes et Durance — Embrun (05)", statut: "Public", modalite: "Statut scolaire", dept: "05", ville: "Embrun", addr: "Avenue Charles de Gaulle, 05200 Embrun", lat: 44.5655, lon: 6.4945 },
+          { nom: "Lycée hôtelier Privé Sainte-Thérèse — La Ciotat", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "13", ville: "La Ciotat", addr: "115 avenue Guillaume Dulac, 13600 La Ciotat", lat: 43.1855, lon: 5.6045 },
+          { nom: "Lycée Privé La Cadenelle & Vatel Marseille — École de Management Hôtelier", statut: "Privé", modalite: "Statut scolaire & Alternance", dept: "13", ville: "Marseille", addr: "134 boulevard des Libérateurs, 13012 Marseille", lat: 43.2985, lon: 5.4462 }
+        ]
+      },
+      {
+        id: "bts-tourisme",
+        categorie: "management",
+        typeFilter: "BTS",
+        nom: "BTS Tourisme",
+        diplomeDuree: "BTS • 2 ans",
+        resume: "Concevoir des produits touristiques, accueillir et conseiller les clientèles françaises et internationales, gérer l'information touristique et l'événementiel.",
+        debouches: [
+          "Forfaitiste / conseiller(ère) voyages",
+          "Chargé(e) de promotion touristique (office de tourisme, collectivité)",
+          "Agent(e) d'escale / accueil en hôtellerie de plein air ou croisière"
+        ],
+        coherence: 9,
+        accessibilite: 8,
+        vigilance: "Filière majeure en PACA : statut scolaire (Périer, Mistral, Villars), alternance FORPRO PACA (Marseille) et lycées privés (Sévigné, Marie Gasquet, St-Vincent-de-Paul).",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/bts-tourisme",
+        ecoles: [
+          { nom: "Lycée Périer — Marseille 8e", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "270 rue Paradis, 13008 Marseille", lat: 43.2825, lon: 5.3835 },
+          { nom: "Lycée hôtelier Bonneveine / Jean Monnet — Marseille (via GRETA-CFA)", statut: "Public", modalite: "Alternance (FORPRO PACA)", dept: "13", ville: "Marseille", addr: "114 avenue Zenatti, 13008 Marseille", lat: 43.2495, lon: 5.3825 },
+          { nom: "Lycée Frédéric Mistral — Avignon", statut: "Public", modalite: "Statut scolaire", dept: "84", ville: "Avignon", addr: "Rue d'Annanelle, 84000 Avignon", lat: 43.9465, lon: 4.8015 },
+          { nom: "Lycée Dominique Villars — Gap", statut: "Public", modalite: "Statut scolaire", dept: "05", ville: "Gap", addr: "1 place de Verdun, 05000 Gap", lat: 44.5588, lon: 6.0825 },
+          { nom: "Lycée Privé Sévigné & Lycée Privé Marie Gasquet — Marseille", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "13", ville: "Marseille", addr: "112 avenue de Saint-Just, 13013 Marseille", lat: 43.3185, lon: 5.4055 },
+          { nom: "Lycée Privé Saint-Vincent-de-Paul — Avignon & École Tunon / ESARC", statut: "Privé", modalite: "Statut scolaire & Alternance", dept: "84", ville: "Avignon", addr: "23 boulevard Saint-Michel, 84000 Avignon", lat: 43.9435, lon: 4.8095 }
+        ]
+      },
+      {
+        id: "bts-gtla",
+        categorie: "management",
+        typeFilter: "BTS",
+        nom: "BTS Gestion des Transports et Logistique Associée (GTLA)",
+        diplomeDuree: "BTS • 2 ans",
+        resume: "Organiser et manager les opérations de transport national et international, gérer les plannings conducteurs, les entrepôts et la relation clients/sous-traitants.",
+        debouches: [
+          "Exploitant(e) transport / affréteur(se)",
+          "Responsable d'équipe logistique",
+          "Agent(e) de transit portuaire ou aéroportuaire"
+        ],
+        coherence: 9,
+        accessibilite: 9,
+        vigilance: "Proposé au Lycée Ampère (Marseille 10e) et au Lycée Domaine d'Éguilles (Vedène) en S et A via FORPRO PACA, ainsi qu'à Arles et chez AFTRAL / Promotrans.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/bts-gestion-des-transports-et-logistique-associee",
+        ecoles: [
+          { nom: "Lycée Ampère — Marseille 10e (Statut scolaire & GRETA-CFA Marseille Méditerranée)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "13", ville: "Marseille", addr: "9 boulevard Mireille Lauze, 13010 Marseille", lat: 43.2865, lon: 5.4025 },
+          { nom: "Lycée Domaine d'Éguilles — Vedène (Statut scolaire & GRETA-CFA Vaucluse)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "84", ville: "Vedène", addr: "Route de Saint-Saturnin, 84270 Vedène", lat: 43.9785, lon: 4.9015 },
+          { nom: "Lycée Privé Jeanne d'Arc — Campus Vincentien — Arles", statut: "Privé", modalite: "Alternance (UFA)", dept: "13", ville: "Arles", addr: "10 boulevard Émile Combes, 13200 Arles", lat: 43.6742, lon: 4.6285 },
+          { nom: "AFTRAL / ISTELI & Promotrans — Campus Vitrolles, Marseille & Avignon", statut: "Privé", modalite: "Alternance (CFA de branche)", dept: "13", ville: "Vitrolles", addr: "Parc d'Activités des Estroublans, 13127 Vitrolles", lat: 43.4395, lon: 5.2385 }
+        ]
+      },
+      {
+        id: "bts-sp3s-esf",
+        categorie: "management",
+        typeFilter: "BTS",
+        nom: "BTS Services et Prestations des Secteurs Sanitaire et Social (SP3S) & BTS ESF",
+        diplomeDuree: "BTS • 2 ans",
+        resume: "Gérer et coordonner des équipes et des services administratifs au sein des structures sanitaires, sociales et médico-sociales (mutuelles, CPAM, EHPAD, aide à domicile).",
+        debouches: [
+          "Responsable de secteur d'aide à domicile",
+          "Coordinateur(trice) d'activités sociales ou médico-sociales",
+          "Gestionnaire conseil en organisme de protection sociale"
+        ],
+        coherence: 8,
+        accessibilite: 8,
+        vigilance: "Une porte d'entrée managériale vers le secteur de la santé et du social pour les élèves STMG appréciant la gestion de projet et la relation aux usagers.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/bts-services-et-prestations-des-secteurs-sanitaire-et-social",
+        ecoles: [
+          { nom: "Lycée Antonin Artaud — Marseille 13e (BTS SP3S)", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "25 chemin Notre-Dame de la Consolation, 13013 Marseille", lat: 43.3315, lon: 5.4245 },
+          { nom: "Lycée Marie Curie — Marseille 5e (BTS ESF)", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "16 boulevard Jeanne d'Arc, 13005 Marseille", lat: 43.2935, lon: 5.3988 },
+          { nom: "Lycée Val de Durance — Pertuis (BTS SP3S)", statut: "Public", modalite: "Statut scolaire", dept: "84", ville: "Pertuis", addr: "Route d'Ansouis, 84120 Pertuis", lat: 43.6965, lon: 5.5015 },
+          { nom: "Lycée Privé La Cadenelle & Lycée Privé Marie Gasquet — Marseille (BTS SP3S / ESF)", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "13", ville: "Marseille", addr: "134 boulevard des Libérateurs, 13012 Marseille", lat: 43.2985, lon: 5.4462 },
+          { nom: "Lycée Privé Saint-Joseph & Saint-Vincent-de-Paul — Avignon (BTS SP3S / ESF)", statut: "Privé", modalite: "Statut scolaire & Alternance (UFA)", dept: "84", ville: "Avignon", addr: "62 rue des Lices, 84000 Avignon", lat: 43.9455, lon: 4.8115 }
+        ]
+      },
+      {
+        id: "bts-mec-batiment-mse",
+        categorie: "management",
+        typeFilter: "BTS",
+        nom: "BTS Management Économique de la Construction (MEC), BTS Bâtiment & BTS Services à l'Environnement (MSE)",
+        diplomeDuree: "BTS • 2 ans",
+        resume: "Piloter les budgets, les appels d'offres et les équipes de chantiers dans le BTP (MEC / Bâtiment) ou manager des équipes de propreté et d'hygiène urbaine (MSE).",
+        debouches: [
+          "Économiste de la construction / conducteur(trice) de travaux junior",
+          "Responsable d'exploitation en propreté, environnement ou gestion des déchets"
+        ],
+        coherence: 7,
+        accessibilite: 8,
+        vigilance: "Secteurs en tension qui recrutent fortement en apprentissage via FORPRO PACA et BTP CFA PACA dans toute l'académie.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/bts-management-economique-de-la-construction",
+        ecoles: [
+          { nom: "Lycée René Caillié — Marseille 4e (BTS MEC & BTS Bâtiment — S & GRETA-CFA)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "13", ville: "Marseille", addr: "133 boulevard de la Blancarde, 13004 Marseille", lat: 43.2975, lon: 5.4055 },
+          { nom: "Lycée Denis Diderot — Marseille 13e (BTS Bâtiment & Travaux Publics)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "13", ville: "Marseille", addr: "23 boulevard Laveran, 13013 Marseille", lat: 43.3325, lon: 5.4055 },
+          { nom: "Lycée Professionnel et Technologique La Viste — Marseille 15e (BTS MSE)", statut: "Public", modalite: "Statut scolaire & Alternance", dept: "13", ville: "Marseille", addr: "115 avenue de la Viste, 13015 Marseille", lat: 43.3545, lon: 5.3578 },
+          { nom: "Lycée Alphonse Benoit — L'Isle-sur-la-Sorgue (BTS MEC)", statut: "Public", modalite: "Statut scolaire & Alternance", dept: "84", ville: "L'Isle-sur-la-Sorgue", addr: "110 avenue de la Libération, 84800 L'Isle-sur-la-Sorgue", lat: 43.9215, lon: 5.0545 },
+          { nom: "Lycée Alpes et Durance — Embrun (BTS Bâtiment via GRETA-CFA Alpes Provence / FORPRO PACA)", statut: "Public", modalite: "Statut scolaire & Alternance (FORPRO PACA)", dept: "05", ville: "Embrun", addr: "Avenue Charles de Gaulle, 05200 Embrun", lat: 44.5655, lon: 6.4945 },
+          { nom: "BTP CFA PACA — Centres de Marseille, Aix-en-Provence et Avignon", statut: "Privé", modalite: "Alternance (CFA de branche)", dept: "13", ville: "Marseille", addr: "10 boulevard de la Blancarde, 13004 Marseille", lat: 43.2965, lon: 5.4015 }
+        ]
+      },
+      {
+        id: "ecoles-commerce-bachelors",
+        categorie: "management",
+        typeFilter: "AUTRE",
+        nom: "Bachelors & Programmes Grande École en Management (KEDGE BS, EMD, ESG, Écoles de gestion)",
+        diplomeDuree: "Bachelor (Bac+3) ou Grade Master (Bac+5) • Concours post-bac",
+        resume: "Se former au management international, au marketing, à la finance ou à l'entrepreneuriat via des cursus orientés projets et stages à l'étranger.",
+        debouches: [
+          "Chef(fe) de projet / business developer",
+          "Manager opérationnel / consultant(e) junior",
+          "Poursuite en Master Management / MBA"
+        ],
+        coherence: 9,
+        accessibilite: 7,
+        vigilance: "Attention aux frais de scolarité dans les écoles privées (alternance possible dès la 3e année). Vérifier le visa du diplôme par l'État.",
+        onisepUrl: ONISEP_GUIDE_STMG,
+        ecoles: [
+          { nom: "KEDGE Business School — Campus Marseille Luminy (KEDGE Bachelor / EBP)", statut: "Privé", modalite: "Statut scolaire & Alternance (en 3e année)", dept: "13", ville: "Marseille", addr: "Domaine de Luminy, rue Antoine Bourdelle, 13009 Marseille", lat: 43.2345, lon: 5.4355 },
+          { nom: "EMD École de Management — Marseille", statut: "Privé", modalite: "Statut scolaire & Alternance", dept: "13", ville: "Marseille", addr: "Rue Joseph Biaggi, 13003 Marseille", lat: 43.3065, lon: 5.3775 },
+          { nom: "ESG Aix-en-Provence — École de Commerce et Management", statut: "Privé", modalite: "Statut scolaire & Alternance", dept: "13", ville: "Aix-en-Provence", addr: "230 avenue de Pérouse, 13090 Aix-en-Provence", lat: 43.5215, lon: 5.4345 }
+        ]
+      },
+
+      // ==================== 4. UNIVERSITÉ (DROIT & SCIENCES SOCIALES) ====================
+      {
+        id: "but-carrieres-juridiques-sociales",
+        categorie: "universite",
+        typeFilter: "BUT",
+        nom: "BUT Carrières Juridiques & BUT Carrières Sociales",
+        diplomeDuree: "BUT • 3 ans (Grade Licence — IUT universitaire)",
+        resume: "Deux parcours universitaires professionnalisants : le droit appliqué aux entreprises et collectivités (CJ) ou l'animation sociale, socioculturelle et l'intervention sociale (CS).",
+        debouches: [
+          "Juriste assistant(e) / clerc de notaire ou d'huissier / gestionnaire sinistres",
+          "Animateur(trice) socioculturel(le) / coordinateur(trice) de projets sociaux",
+          "Accès aux concours de la fonction publique et Masters"
+        ],
+        coherence: 9,
+        accessibilite: 6,
+        vigilance: "Le BUT Carrières Sociales est implanté à l'IUT d'Aix-en-Provence ; pour le BUT Carrières Juridiques, les sites les plus proches sont Toulon ou Nîmes.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/but-carrieres-juridiques-parcours-administration-et-justice",
+        ecoles: [
+          { nom: "IUT d'Aix-Marseille — Site d'Aix-en-Provence (BUT Carrières Sociales)", statut: "Public", modalite: "Statut scolaire & Alternance (en 3e année)", dept: "13", ville: "Aix-en-Provence", addr: "413 avenue Gaston Berger, 13100 Aix-en-Provence", lat: 43.5162, lon: 5.4485 }
+        ]
+      },
+      {
+        id: "licence-aes",
+        categorie: "universite",
+        typeFilter: "LICENCE",
+        nom: "Licence Administration Économique et Sociale (AES)",
+        diplomeDuree: "Licence • 3 ans (LMD)",
+        resume: "Formation pluridisciplinaire associant droit, économie, gestion et sciences sociales : la licence universitaire la plus adaptée au profil des bacheliers STMG.",
+        debouches: [
+          "Master RH, Management public, Gestion des collectivités ou Économie sociale",
+          "Concours administratifs (catégorie A et B)",
+          "Cadre administratif et financier"
+        ],
+        coherence: 9,
+        accessibilite: 7,
+        vigilance: "Proposée à Aix-Marseille Université et Avignon Université : bien utiliser les dispositifs d'accompagnement « Oui-Si » (tutorat, méthodologie) si proposés.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/licence-mention-administration-economique-et-sociale",
+        ecoles: [
+          { nom: "Aix-Marseille Université (AMU) — Faculté d'Économie et de Gestion (Aix)", statut: "Public", modalite: "Statut scolaire (Alternance possible en L3)", dept: "13", ville: "Aix-en-Provence", addr: "14 avenue Jules Ferry, 13100 Aix-en-Provence", lat: 43.5165, lon: 5.4488 },
+          { nom: "Aix-Marseille Université (AMU) — Site de Marseille Colbert", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "14 rue Puvis de Chavannes, 13001 Marseille", lat: 43.2995, lon: 5.3765 },
+          { nom: "Avignon Université — Campus Hannah Arendt", statut: "Public", modalite: "Statut scolaire", dept: "84", ville: "Avignon", addr: "74 rue Louis Pasteur, 84000 Avignon", lat: 43.9498, lon: 4.8185 }
+        ]
+      },
+      {
+        id: "licence-eco-gestion",
+        categorie: "universite",
+        typeFilter: "LICENCE",
+        nom: "Licence Économie et Gestion",
+        diplomeDuree: "Licence • 3 ans (LMD)",
+        resume: "Approfondir l'analyse économique, la gestion des entreprises, la finance, la comptabilité et les méthodes quantitatives à l'université.",
+        debouches: [
+          "Master Finance, Contrôle de gestion, Marketing, Commerce international ou RH",
+          "Admission parallèle en IAE ou école de commerce",
+          "Chargé(e) d'études économiques"
+        ],
+        coherence: 8,
+        accessibilite: 5,
+        vigilance: "Niveau soutenu en mathématiques et statistiques dès la L1 : recommandé aux élèves STMG ayant un solide dossier en maths et économie.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/licence-mention-economie-et-gestion",
+        ecoles: [
+          { nom: "Aix-Marseille Université (AMU) — Faculté d'Économie et de Gestion (Aix)", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Aix-en-Provence", addr: "14 avenue Jules Ferry, 13100 Aix-en-Provence", lat: 43.5165, lon: 5.4488 },
+          { nom: "Aix-Marseille Université (AMU) — Site de Marseille Colbert", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "14 rue Puvis de Chavannes, 13001 Marseille", lat: 43.2995, lon: 5.3765 },
+          { nom: "Aix-Marseille Université (AMU) — Antenne de Gap (Pôle Universitaire)", statut: "Public", modalite: "Statut scolaire", dept: "05", ville: "Gap", addr: "2 rue Bayard, 05000 Gap", lat: 44.5592, lon: 6.0795 }
+        ]
+      },
+      {
+        id: "licence-droit",
+        categorie: "universite",
+        typeFilter: "LICENCE",
+        nom: "Licence Droit (et parcours Droit & Science Politique)",
+        diplomeDuree: "Licence • 3 ans (LMD)",
+        resume: "Acquérir les fondements du droit civil, constitutionnel, pénal, administratif et du droit des affaires pour évoluer vers les métiers juridiques et judiciaires.",
+        debouches: [
+          "Master Droit des affaires, Droit social, Droit public ou Notariat",
+          "Concours juridiques et administratifs (greffier, magistrature, police, avocat après CRFPA)",
+          "Juriste d'entreprise"
+        ],
+        coherence: 7,
+        accessibilite: 5,
+        vigilance: "Exige une très grande capacité de travail personnel, de lecture et d'argumentation écrite (dissertation juridique, cas pratique).",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/licence-mention-droit",
+        ecoles: [
+          { nom: "Aix-Marseille Université (AMU) — Faculté de Droit et de Science Politique (Aix)", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Aix-en-Provence", addr: "3 avenue Robert Schuman, 13100 Aix-en-Provence", lat: 43.5145, lon: 5.4472 },
+          { nom: "Aix-Marseille Université (AMU) — Site de Marseille Canebière", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "110-114 La Canebière, 13001 Marseille", lat: 43.2982, lon: 5.3825 },
+          { nom: "Aix-Marseille Université (AMU) — Site d'Arles", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Arles", addr: "Espace Van Gogh, place Félix Rey, 13200 Arles", lat: 43.6758, lon: 4.6275 },
+          { nom: "Avignon Université — Campus Hannah Arendt", statut: "Public", modalite: "Statut scolaire", dept: "84", ville: "Avignon", addr: "74 rue Louis Pasteur, 84000 Avignon", lat: 43.9498, lon: 4.8185 }
+        ]
+      },
+      {
+        id: "licence-socio-psycho-shs",
+        categorie: "universite",
+        typeFilter: "LICENCE",
+        nom: "Licences Sciences Humaines et Sociales : Sociologie, Psychologie, Sciences de l'Éducation, Géographie/Aménagement",
+        diplomeDuree: "Licence • 3 ans (LMD)",
+        resume: "Comprendre les comportements individuels et collectifs, les dynamiques sociales, les territoires et les enjeux éducatifs au sein des UFR de sciences humaines.",
+        debouches: [
+          "Master Psychologie (sur sélection), Sociologie, Intervention sociale ou Urbanisme",
+          "Master MEEF (métiers de l'enseignement, CPE)",
+          "Chargé(e) d'études sociales, insertion ou développement local"
+        ],
+        coherence: 6,
+        accessibilite: 6,
+        vigilance: "En Psychologie, présence importante de statistiques et de neurobiologie ; en Sociologie et Sciences de l'éducation, fort volume de lectures et de travaux écrits.",
+        onisepUrl: ONISEP_GUIDE_STMG,
+        ecoles: [
+          { nom: "Aix-Marseille Université (AMU) — Campus Schuman ALLSH (Sociologie, Psychologie, Sciences de l'Éducation)", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Aix-en-Provence", addr: "29 avenue Robert Schuman, 13100 Aix-en-Provence", lat: 43.5152, lon: 5.4465 },
+          { nom: "Avignon Université — Campus Hannah Arendt (Géographie/Aménagement, Histoire, Info-Com)", statut: "Public", modalite: "Statut scolaire", dept: "84", ville: "Avignon", addr: "74 rue Louis Pasteur, 84000 Avignon", lat: 43.9498, lon: 4.8185 }
+        ]
+      },
+      {
+        id: "licence-lea",
+        categorie: "universite",
+        typeFilter: "LICENCE",
+        nom: "Licence Langues Étrangères Appliquées (LEA)",
+        diplomeDuree: "Licence • 3 ans (LMD)",
+        resume: "Associer la maîtrise de deux langues étrangères (anglais + LV2) au droit, à l'économie, au marketing et au commerce international.",
+        debouches: [
+          "Master Commerce international, Traduction spécialisée ou Tourisme international",
+          "Assistant(e) export / chargé(e) de relations internationales"
+        ],
+        coherence: 8,
+        accessibilite: 6,
+        vigilance: "Exige un bon niveau dès la Terminale dans les deux langues vivantes (pas de niveau débutant en L1).",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/licence-mention-langues-etrangeres-appliquees",
+        ecoles: [
+          { nom: "Aix-Marseille Université (AMU) — Campus Schuman ALLSH", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Aix-en-Provence", addr: "29 avenue Robert Schuman, 13100 Aix-en-Provence", lat: 43.5152, lon: 5.4465 },
+          { nom: "Avignon Université — Campus Hannah Arendt", statut: "Public", modalite: "Statut scolaire", dept: "84", ville: "Avignon", addr: "74 rue Louis Pasteur, 84000 Avignon", lat: 43.9498, lon: 4.8185 }
+        ]
+      },
+
+      // ==================== 5. PARCOURS COMPLÉMENTAIRES ====================
+      {
+        id: "bpjeps-dejeps-sport-animation",
+        categorie: "complementaire",
+        typeFilter: "COMPLEMENTAIRE",
+        nom: "Diplômes Jeunesse & Sports : BPJEPS & DEJEPS (Animation, Loisirs, Éducateur Sportif)",
+        diplomeDuree: "Diplômes d'État Ministère des Sports • 1 à 2 ans (souvent en apprentissage)",
+        resume: "Encadrer et animer des activités physiques, sportives (APT, Activités de la Forme, Sports collectifs…) ou socio-éducatives et culturelles (LTP, Animation sociale).",
+        debouches: [
+          "Éducateur(trice) sportif(ve) en club, collectivité ou structure privée",
+          "Animateur(trice) socioculturel(le) / directeur(trice) d'accueil de loisirs",
+          "Coordinateur(trice) de projets jeunesse ou sportifs (DEJEPS)"
+        ],
+        coherence: 7,
+        accessibilite: 8,
+        vigilance: "Réussite aux Tests d'Exigences Préalables (TEP) et attestation PSC1 requises. Le DEJEPS (niveau Bac+2) est accessible avec expérience d'animation ou diplôme de niveau 4.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/lycees/bpjeps-specialite-educateur-sportif-mention-activites-physiques-pour-tous",
+        ecoles: [
+          { nom: "CREPS Provence-Alpes-Côte d'Azur — Site d'Aix-en-Provence", statut: "Public", modalite: "Formation professionnelle & Alternance", dept: "13", ville: "Aix-en-Provence", addr: "62 chemin du Viaduc, 13090 Aix-en-Provence", lat: 43.5248, lon: 5.4215 },
+          { nom: "CEMÉA PACA — Marseille (BPJEPS Animation sociale / LTP & DEJEPS)", statut: "Privé", modalite: "Formation professionnelle & Alternance", dept: "13", ville: "Marseille", addr: "102 rue Saint-Jacques, 13006 Marseille", lat: 43.2875, lon: 5.3785 },
+          { nom: "UFCV PACA — Marseille & Avignon (BPJEPS / DEJEPS Animation)", statut: "Privé", modalite: "Formation professionnelle & Alternance", dept: "13", ville: "Marseille", addr: "34 boulevard de la Libération, 13001 Marseille", lat: 43.2985, lon: 5.3865 },
+          { nom: "CFA Sport Animation PACA — Antenne Vaucluse", statut: "Privé", modalite: "Alternance (apprentissage)", dept: "84", ville: "Avignon", addr: "Allée des Fenaisons, 84000 Avignon", lat: 43.9225, lon: 4.8285 }
+        ]
+      },
+      {
+        id: "cs-sport-social-animation",
+        categorie: "complementaire",
+        typeFilter: "COMPLEMENTAIRE",
+        nom: "Certificats de Spécialisation (CS, ex-Mentions Complémentaires) : Sport, Animation & Social",
+        diplomeDuree: "Certificat de Spécialisation (Niveau 4) • 1 an",
+        resume: "Acquérir une double compétence professionnelle en 1 an : CS Animation-Gestion de Projets dans le Secteur Sportif (AG2S), CS Aide à Domicile ou Encadrement secteur sportif.",
+        debouches: [
+          "Agent(e) de développement et d'animation de club sportif (CS AG2S)",
+          "Intervenant(e) spécialisé(e) à domicile auprès de publics fragiles",
+          "Tremplin vers un BPJEPS, un BTS ou un DE du travail social"
+        ],
+        coherence: 8,
+        accessibilite: 9,
+        vigilance: "Diplôme national en 1 an très professionnalisant (fort volume de stages ou apprentissage), idéal pour mûrir son projet ou sécuriser une insertion rapide.",
+        onisepUrl: ONISEP_GUIDE_STMG,
+        ecoles: [
+          { nom: "Lycée Saint-Exupéry — Marseille 15e (CS Animation-Gestion de Projets dans le Secteur Sportif)", statut: "Public", modalite: "Statut scolaire & Alternance", dept: "13", ville: "Marseille", addr: "529 chemin de la Madrague-Ville, 13015 Marseille", lat: 43.3442, lon: 5.3605 },
+          { nom: "Lycée polyvalent Jean Monnet — Vitrolles (CS Animation-Gestion de Projets dans le Secteur Sportif)", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Vitrolles", addr: "Avenue Jean Monnet, 13127 Vitrolles", lat: 43.4515, lon: 5.2465 },
+          { nom: "Lycée René Char — Avignon (CS Aide à Domicile)", statut: "Public", modalite: "Statut scolaire & Alternance", dept: "84", ville: "Avignon", addr: "45 avenue de Saint-Ruf, 84000 Avignon", lat: 43.9368, lon: 4.8085 },
+          { nom: "Lycée Privé La Cadenelle — Marseille (CS Aide à Domicile / Services)", statut: "Privé", modalite: "Statut scolaire & Alternance", dept: "13", ville: "Marseille", addr: "134 boulevard des Libérateurs, 13012 Marseille", lat: 43.2985, lon: 5.4462 }
+        ]
+      },
+      {
+        id: "fcil-tertiaire-accueil-evenementiel",
+        categorie: "complementaire",
+        typeFilter: "COMPLEMENTAIRE",
+        nom: "FCIL (Formations Complémentaires d'Initiative Locale) — Tertiaire, Événementiel, Tourisme & Secrétariat médical",
+        diplomeDuree: "Formation Complémentaire (Niveau 4/5) • 6 à 12 mois",
+        resume: "Formations courtes conçues avec les entreprises locales de l'académie pour acquérir une spécialisation opérationnelle (accueil événementiel, secrétariat médical/juridique, commerce spécialisé).",
+        debouches: [
+          "Secrétaire médical(e) ou juridique junior",
+          "Chargé(e) d'accueil événementiel ou touristique",
+          "Assistant(e) administratif(ve) et commercial(e) spécialisé(e)"
+        ],
+        coherence: 8,
+        accessibilite: 9,
+        vigilance: "Candidature sur Parcoursup ou directement auprès des lycées porteurs : fort taux d'immersion en entreprise (12 à 20 semaines de stage).",
+        onisepUrl: ONISEP_GUIDE_STMG,
+        ecoles: [
+          { nom: "Lycée Victor Hugo — Marseille 3e (FCIL Accueil Événementiel / Tourisme)", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "2 boulevard Camille Flammarion, 13001 Marseille", lat: 43.3032, lon: 5.3885 },
+          { nom: "Lycée Marie Curie — Marseille 5e (FCIL Secrétariat Médical et Médico-Social)", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "16 boulevard Jeanne d'Arc, 13005 Marseille", lat: 43.2935, lon: 5.3988 },
+          { nom: "Lycée Théodore Aubanel — Avignon (FCIL Métiers de la Gestion / Accueil)", statut: "Public", modalite: "Statut scolaire", dept: "84", ville: "Avignon", addr: "14 rue Palapharnerie, 84000 Avignon", lat: 43.9495, lon: 4.8125 },
+          { nom: "Lycée Alexandra David-Néel — Digne-les-Bains (FCIL Tourisme & Loisirs de Montagne)", statut: "Public", modalite: "Statut scolaire", dept: "04", ville: "Digne-les-Bains", addr: "2 avenue du Souvenir Français, 04000 Digne-les-Bains", lat: 44.0885, lon: 6.2282 }
+        ]
+      },
+      {
+        id: "prepa-ect",
+        categorie: "complementaire",
+        typeFilter: "AUTRE",
+        nom: "CPGE Économique et Commerciale voie Technologique (Prépa ECT)",
+        diplomeDuree: "Classe Préparatoire • 2 ans",
+        resume: "Préparer en 2 ans les concours d'entrée aux Grandes Écoles de Management (HEC, ESSEC, ESCP, EDHEC, EM Lyon, KEDGE, SKEMA…) : filière réservée aux bacheliers STMG.",
+        debouches: [
+          "Intégration en Programme Grande École (Bac+5 Grade Master)",
+          "Poursuite sécurisée en L3 Économie-Gestion ou AES à l'université en cas de réorientation"
+        ],
+        coherence: 10,
+        accessibilite: 7,
+        vigilance: "Voie d'excellence 100 % dédiée aux STMG avec un encadrement très proche ; ne pas s'autocensurer si les résultats sont réguliers et la motivation solide.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/classe-preparatoire-economique-et-commerciale-voie-technologique-ect-1re-annee",
+        ecoles: [
+          { nom: "Lycée Jean Perrin — Marseille 10e", statut: "Public", modalite: "Statut scolaire", dept: "13", ville: "Marseille", addr: "74 rue Verdillon, 13010 Marseille", lat: 43.2775, lon: 5.4242 },
+          { nom: "Lycée Privé Sainte-Marie — Aix-en-Provence", statut: "Privé", modalite: "Statut scolaire", dept: "13", ville: "Aix-en-Provence", addr: "2 rue des Étuves, 13100 Aix-en-Provence", lat: 43.5295, lon: 5.4465 }
+        ]
+      },
+      {
+        id: "de-social-paramedical-stmg",
+        categorie: "complementaire",
+        typeFilter: "AUTRE",
+        nom: "Diplômes d'État du Travail Social (DEES, DEME, DEASS — IRTS / IMF)",
+        diplomeDuree: "Diplômes d'État (Bac+2 à Grade Licence) • 2 à 3 ans",
+        resume: "Accompagner des publics en difficulté sociale, éducative ou en situation de handicap en tant que Moniteur Éducateur (2 ans), Éducateur Spécialisé ou Assistant de Service Social (3 ans).",
+        debouches: [
+          "Moniteur(trice) éducateur(trice) / Éducateur(trice) spécialisé(e)",
+          "Assistant(e) de service social en collectivité, association ou hôpital"
+        ],
+        coherence: 7,
+        accessibilite: 7,
+        vigilance: "Ouvert aux bacheliers STMG ayant un engagement associatif ou citoyen (BAFA, bénévolat, service civique) et une bonne capacité d'expression écrite.",
+        onisepUrl: "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/diplome-d-etat-d-educateur-specialise",
+        ecoles: [
+          { nom: "IRTS PACA et Corse — Site de Marseille", statut: "Privé", modalite: "Statut scolaire & Alternance", dept: "13", ville: "Marseille", addr: "20 boulevard des Salyens, 13008 Marseille", lat: 43.2465, lon: 5.3742 },
+          { nom: "IMF (Institut Méditerranéen de Formation) — Marseille", statut: "Privé", modalite: "Statut scolaire & Alternance", dept: "13", ville: "Marseille", addr: "13 boulevard Ferdinand de Lesseps, 13014 Marseille", lat: 43.3185, lon: 5.3748 },
+          { nom: "IMF — Antenne d'Avignon", statut: "Privé", modalite: "Statut scolaire & Alternance", dept: "84", ville: "Avignon", addr: "240 avenue de la Pinède, 84140 Avignon", lat: 43.9312, lon: 4.8715 }
+        ]
+      }
+    ];
+
+    const SECTIONS_META = {
+      gestion: {
+        title: "1. Gestion & comptabilité (Académie d'Aix-Marseille)",
+        desc: "BUT GEA, BUT Science des Données / Informatique, BTS CG, GPME, SAM, Banque-Immobilier-Notariat, SIO/CIEL et DCG en lycées publics (statut scolaire & FORPRO PACA) et privés."
+      },
+      commerce: {
+        title: "2. Commerce et marketing (Académie d'Aix-Marseille)",
+        desc: "BUT TC, BUT MMI, BUT Info-Com, BTS MCO, NDRC, Commerce International (dont Georges Duby Luynes), Communication et CCST/Technico-commercial."
+      },
+      management: {
+        title: "3. Management — tous domaines y compris l'hôtellerie (Académie d'Aix-Marseille)",
+        desc: "BUT GACO, BUT MLT, BTS MHR (Hôtellerie-Restauration), BTS Tourisme, GTLA (Ampère, Vedène), SP3S/ESF, MEC/Bâtiment/MSE et Bachelors en management."
+      },
+      universite: {
+        title: "4. Université : Droit et Sciences Sociales (Académie d'Aix-Marseille)",
+        desc: "BUT Carrières Sociales, Licences AES, Économie-Gestion, Droit, Sociologie, Psychologie, Sciences de l'Éducation, Géographie et LEA (AMU & Avignon Université)."
+      },
+      complementaire: {
+        title: "5. Parcours complémentaires & professionnalisants (Académie d'Aix-Marseille)",
+        desc: "Diplômes Jeunesse & Sports (BPJEPS, DEJEPS), Certificats de Spécialisation (CS sport/social), FCIL, Prépa ECT et diplômes d'État du travail social."
+      }
+    };
+
+    const DEPT_LABELS = {
+      "04": "04 (Alpes-de-Haute-Provence)",
+      "05": "05 (Hautes-Alpes)",
+      "13": "13 (Bouches-du-Rhône)",
+      "84": "84 (Vaucluse)"
+    };
+
+    const MODE_CONFIG = {
+      transports: { label: "Transports en commun", kmh: 32, overhead: 14, osrmProfile: "driving" },
+      voiture: { label: "Voiture", kmh: 54, overhead: 6, osrmProfile: "driving" },
+      velo: { label: "Vélo / trottinette", kmh: 15.5, overhead: 3, osrmProfile: "cycling" },
+      marche: { label: "Marche à pied", kmh: 4.8, overhead: 2, osrmProfile: "walking" }
+    };
+
+    const COMMUNES_REPERES = [
+      // 13 - Bouches-du-Rhône
+      { keys: ["marseille"], lat: 43.2965, lon: 5.3698, label: "Marseille (13)" },
+      { keys: ["luynes"], lat: 43.4755, lon: 5.4185, label: "Luynes / Aix-en-Provence (13)" },
+      { keys: ["aix-en-provence", "aix"], lat: 43.5297, lon: 5.4474, label: "Aix-en-Provence (13)" },
+      { keys: ["arles"], lat: 43.6766, lon: 4.6278, label: "Arles (13)" },
+      { keys: ["martigues"], lat: 43.4053, lon: 5.0475, label: "Martigues (13)" },
+      { keys: ["istres"], lat: 43.5142, lon: 4.9885, label: "Istres (13)" },
+      { keys: ["fos-sur-mer", "fos"], lat: 43.4375, lon: 4.9455, label: "Fos-sur-Mer (13)" },
+      { keys: ["salon-de-provence", "salon"], lat: 43.6405, lon: 5.0972, label: "Salon-de-Provence (13)" },
+      { keys: ["aubagne"], lat: 43.2928, lon: 5.5708, label: "Aubagne (13)" },
+      { keys: ["la ciotat"], lat: 43.1748, lon: 5.6045, label: "La Ciotat (13)" },
+      { keys: ["vitrolles"], lat: 43.4555, lon: 5.2485, label: "Vitrolles (13)" },
+      { keys: ["marignane"], lat: 43.4165, lon: 5.2145, label: "Marignane (13)" },
+      { keys: ["rognac"], lat: 43.4882, lon: 5.2325, label: "Rognac (13)" },
+      { keys: ["berre-l'etang", "berre"], lat: 43.4755, lon: 5.1685, label: "Berre-l'Étang (13)" },
+      { keys: ["miramas"], lat: 43.5815, lon: 5.0015, label: "Miramas (13)" },
+      { keys: ["gardanne"], lat: 43.4545, lon: 5.4765, label: "Gardanne (13)" },
+      { keys: ["les pennes-mirabeau", "pennes-mirabeau"], lat: 43.4105, lon: 5.3095, label: "Les Pennes-Mirabeau (13)" },
+      { keys: ["allauch", "plan-de-cuques"], lat: 43.3365, lon: 5.4825, label: "Allauch / Plan-de-Cuques (13)" },
+      { keys: ["chateaurenard"], lat: 43.8825, lon: 4.8545, label: "Châteaurenard (13)" },
+      { keys: ["tarascon"], lat: 43.8055, lon: 4.6595, label: "Tarascon (13)" },
+      { keys: ["saint-martin-de-crau"], lat: 43.6395, lon: 4.8125, label: "Saint-Martin-de-Crau (13)" },
+      { keys: ["port-de-bouc"], lat: 43.4055, lon: 4.9855, label: "Port-de-Bouc (13)" },
+      { keys: ["trets", "fuveau", "roquevaire", "auriol"], lat: 43.4465, lon: 5.6815, label: "Pays d'Aix / Huveaune (13)" },
+      // 84 - Vaucluse
+      { keys: ["avignon", "montfavet"], lat: 43.9493, lon: 4.8055, label: "Avignon (84)" },
+      { keys: ["carpentras"], lat: 44.0550, lon: 5.0481, label: "Carpentras (84)" },
+      { keys: ["orange"], lat: 44.1384, lon: 4.8079, label: "Orange (84)" },
+      { keys: ["cavaillon"], lat: 43.8369, lon: 5.0372, label: "Cavaillon (84)" },
+      { keys: ["l'isle-sur-la-sorgue", "isle-sur-la-sorgue"], lat: 43.9185, lon: 5.0515, label: "L'Isle-sur-la-Sorgue (84)" },
+      { keys: ["pertuis"], lat: 43.6945, lon: 5.5035, label: "Pertuis (84)" },
+      { keys: ["apt"], lat: 43.8762, lon: 5.3965, label: "Apt (84)" },
+      { keys: ["sorgues", "le pontet", "vedene", "vedène"], lat: 44.0085, lon: 4.8725, label: "Grand Avignon (84)" },
+      { keys: ["bollene", "bollène", "valreas", "valréas", "vaison"], lat: 44.2805, lon: 4.7485, label: "Haut-Vaucluse (84)" },
+      // 04 - Alpes-de-Haute-Provence
+      { keys: ["digne", "digne-les-bains"], lat: 44.0924, lon: 6.2356, label: "Digne-les-Bains (04)" },
+      { keys: ["manosque"], lat: 43.8342, lon: 5.7831, label: "Manosque (04)" },
+      { keys: ["sisteron"], lat: 44.1965, lon: 5.9445, label: "Sisteron (04)" },
+      { keys: ["forcalquier"], lat: 43.9595, lon: 5.7805, label: "Forcalquier (04)" },
+      { keys: ["chateau-arnoux", "château-arnoux", "saint-auban"], lat: 44.0935, lon: 6.0085, label: "Château-Arnoux-Saint-Auban (04)" },
+      { keys: ["barcelonnette"], lat: 44.3865, lon: 6.6525, label: "Barcelonnette (04)" },
+      // 05 - Hautes-Alpes
+      { keys: ["gap"], lat: 44.5596, lon: 6.0798, label: "Gap (05)" },
+      { keys: ["briancon", "briançon"], lat: 44.8994, lon: 6.6432, label: "Briançon (05)" },
+      { keys: ["embrun"], lat: 44.5645, lon: 6.4955, label: "Embrun (05)" },
+      { keys: ["laragne", "veynes"], lat: 44.3155, lon: 5.8225, label: "Laragne / Veynes (05)" }
+    ];
+
+    const state = {
+      activeTab: "gestion",
+      search: "",
+      typeFilter: "ALL",
+      modaliteFilter: "ALL",
+      deptFilter: "ALL",
+      domicile: "",
+      transport: "transports",
+      originCoords: null,
+      routeCache: {}
+    };
+
+    function computeSyntheticScore(coherence, accessibilite) {
+      return Math.min(10, Math.max(1, Math.round((coherence + accessibilite) / 2)));
+    }
+
+    function getScoreClass(score) {
+      if (score >= 7) return "score-high";
+      if (score >= 5) return "score-mid";
+      return "score-low";
+    }
+
+    function normalizeText(str) {
+      return str
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = ((lat2 - lat1) * Math.PI) / 180;
+      const dLon = ((lon2 - lon1) * Math.PI) / 180;
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos((lat1 * Math.PI) / 180) *
+          Math.cos((lat2 * Math.PI) / 180) *
+          Math.sin(dLon / 2) *
+          Math.sin(dLon / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function detectLocalCommuneCoords(domicile) {
+      const clean = normalizeText(domicile);
+      if (!clean) return null;
+
+      for (const c of COMMUNES_REPERES) {
+        if (c.keys.some((k) => clean.includes(normalizeText(k)))) {
+          return { lat: c.lat, lon: c.lon, displayName: c.label, source: "repère académique" };
+        }
+      }
+
+      const cpMatch = clean.match(/\b(13|84|04|05)\d{3}\b/);
+      if (cpMatch) {
+        const dept = cpMatch[1];
+        const deptCenters = {
+          "13": { lat: 43.45, lon: 5.25, label: "Bouches-du-Rhône (13)" },
+          "84": { lat: 43.98, lon: 4.95, label: "Vaucluse (84)" },
+          "04": { lat: 44.08, lon: 6.15, label: "Alpes-de-Haute-Provence (04)" },
+          "05": { lat: 44.62, lon: 6.22, label: "Hautes-Alpes (05)" }
+        };
+        const center = deptCenters[dept];
+        if (center) {
+          return { lat: center.lat, lon: center.lon, displayName: center.label, source: "code postal" };
+        }
+      }
+
+      return null;
+    }
+
+    async function geocodeDomicile(domicile) {
+      const clean = domicile.trim();
+      if (!clean) return null;
+      const localMatch = detectLocalCommuneCoords(clean);
+
+      try {
+        const banUrl = `https://api-adresse.data.gouv.fr/search/?q=${encodeURIComponent(clean)}&lat=43.8&lon=5.4&limit=1`;
+        const res = await fetch(banUrl);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && Array.isArray(data.features) && data.features.length > 0) {
+            const feat = data.features[0];
+            const [lon, lat] = feat.geometry.coordinates;
+            return {
+              lat: parseFloat(lat),
+              lon: parseFloat(lon),
+              displayName: feat.properties.label || clean,
+              source: "Base Adresse Nationale"
+            };
+          }
+        }
+      } catch (_) {}
+
+      try {
+        const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=fr&viewbox=4.2,45.1,7.0,43.1&q=${encodeURIComponent(clean)}`;
+        const res = await fetch(url, { headers: { Accept: "application/json" } });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            return {
+              lat: parseFloat(data[0].lat),
+              lon: parseFloat(data[0].lon),
+              displayName: data[0].display_name,
+              source: "adresse géocodée"
+            };
+          }
+        }
+      } catch (_) {}
+
+      return localMatch;
+    }
+
+    function getCacheKey(ecole, transport, originCoords) {
+      return `${ecole.lat}_${ecole.lon}_${transport}_${originCoords.lat.toFixed(4)}_${originCoords.lon.toFixed(4)}`;
+    }
+
+    function estimateCommuteSync(ecole, transport, domicile, originCoords) {
+      const cfg = MODE_CONFIG[transport] || MODE_CONFIG.transports;
+      const hasDomicile = domicile.trim().length > 0;
+      if (!hasDomicile) return null;
+
+      const activeOrigin = originCoords || detectLocalCommuneCoords(domicile);
+      if (!activeOrigin || !ecole.lat || !ecole.lon) {
+        return null;
+      }
+
+      const cacheKey = getCacheKey(ecole, transport, activeOrigin);
+      if (state.routeCache[cacheKey]) {
+        return state.routeCache[cacheKey];
+      }
+
+      const straightKm = haversineKm(activeOrigin.lat, activeOrigin.lon, ecole.lat, ecole.lon);
+      const detourFactor = (ecole.dept === "04" || ecole.dept === "05") ? 1.38 : 1.26;
+      const distRouteKm = Math.max(0.8, straightKm * detourFactor);
+      const minutes = Math.max(5, Math.round((distRouteKm / cfg.kmh) * 60 + cfg.overhead));
+
+      return {
+        minutes,
+        distKm: Math.round(distRouteKm * 10) / 10,
+        modeLabel: cfg.label,
+        precise: false
+      };
+    }
+
+    async function refineCommutesForEcoles(ecolesList, transport, originCoords) {
+      if (!originCoords || !ecolesList || ecolesList.length === 0) return;
+      const cfg = MODE_CONFIG[transport] || MODE_CONFIG.transports;
+      const profile = cfg.osrmProfile;
+
+      const uniqueTargets = [];
+      const seenKeys = new Set();
+      for (const ecole of ecolesList) {
+        const key = getCacheKey(ecole, transport, originCoords);
+        if (!state.routeCache[key] && !seenKeys.has(key)) {
+          seenKeys.add(key);
+          uniqueTargets.push({ ecole, key });
+        }
+      }
+
+      await Promise.all(
+        uniqueTargets.map(async ({ ecole, key }) => {
+          try {
+            const url = `https://router.project-osrm.org/route/v1/${profile}/${originCoords.lon},${originCoords.lat};${ecole.lon},${ecole.lat}?overview=false`;
+            const res = await fetch(url);
+            if (!res.ok) return;
+            const data = await res.json();
+            if (data.code === "Ok" && data.routes && data.routes[0]) {
+              const distKm = Math.round((data.routes[0].distance / 1000) * 10) / 10;
+              const baseSec = data.routes[0].duration;
+              let minutes;
+              if (transport === "transports") {
+                minutes = Math.max(8, Math.round((distKm / cfg.kmh) * 60 + cfg.overhead));
+              } else {
+                minutes = Math.max(5, Math.round(baseSec / 60 + (transport === "voiture" ? 4 : 0)));
+              }
+              state.routeCache[key] = {
+                minutes,
+                distKm,
+                modeLabel: cfg.label,
+                precise: true
+              };
+            }
+          } catch (_) {}
+        })
+      );
+    }
+
+    function formatDuration(totalMinutes) {
+      if (totalMinutes < 60) return `~ ${totalMinutes} min`;
+      const h = Math.floor(totalMinutes / 60);
+      const m = totalMinutes % 60;
+      return m === 0 ? `~ ${h} h` : `~ ${h} h ${String(m).padStart(2, "0")}`;
+    }
+
+    function matchesEcoleModalite(ecole, modFilter) {
+      if (modFilter === "ALL") return true;
+      const mod = (ecole.modalite || "").toLowerCase();
+      const nom = (ecole.nom || "").toLowerCase();
+      const statut = (ecole.statut || "").toLowerCase();
+
+      if (modFilter === "SCOLAIRE") return mod.includes("scolaire");
+      if (modFilter === "ALTERNANCE") return mod.includes("alternance");
+      if (modFilter === "FORPRO") return mod.includes("forpro") || nom.includes("greta-cfa") || nom.includes("forpro");
+      if (modFilter === "PUBLIC") return statut === "public";
+      if (modFilter === "PRIVE") return statut === "privé" || statut === "prive";
+      return true;
+    }
+
+    function getFilteredEcoles(formation) {
+      return formation.ecoles.filter((e) => {
+        if (state.deptFilter !== "ALL" && e.dept !== state.deptFilter) return false;
+        if (!matchesEcoleModalite(e, state.modaliteFilter)) return false;
+        return true;
+      });
+    }
+
+    function getBestCommuteForFormation(formation) {
+      const ecoles = getFilteredEcoles(formation);
+      if (!state.domicile.trim() || ecoles.length === 0) return null;
+      let best = null;
+      for (const ecole of ecoles) {
+        const c = estimateCommuteSync(ecole, state.transport, state.domicile, state.originCoords);
+        if (c && (!best || c.minutes < best.commute.minutes)) {
+          best = { ecole, commute: c };
+        }
+      }
+      return best;
+    }
+
+    function getModalitesBadgesHtml(ecolesList) {
+      const hasScolaire = ecolesList.some((e) => e.modalite && e.modalite.toLowerCase().includes("scolaire"));
+      const hasAlternance = ecolesList.some((e) => e.modalite && e.modalite.toLowerCase().includes("alternance"));
+      const hasForpro = ecolesList.some(
+        (e) =>
+          (e.modalite && e.modalite.toLowerCase().includes("forpro")) ||
+          (e.nom && e.nom.toLowerCase().includes("greta-cfa"))
+      );
+      const hasPro = ecolesList.some((e) => e.modalite && e.modalite.toLowerCase().includes("professionnelle"));
+      let html = "";
+      if (hasScolaire) {
+        html += `<span class="modalite-pill mod-scolaire">Statut scolaire</span>`;
+      }
+      if (hasAlternance) {
+        html += `<span class="modalite-pill mod-alternance">Alternance</span>`;
+      }
+      if (hasForpro) {
+        html += `<span class="modalite-pill mod-forpro">FORPRO PACA</span>`;
+      }
+      if (!hasScolaire && !hasAlternance && hasPro) {
+        html += `<span class="modalite-pill mod-mixte">Formation pro</span>`;
+      }
+      return html ? `<div class="modalite-summary">${html}</div>` : "";
+    }
+
+    function matchesFormation(f, catKey, q) {
+      if (f.categorie !== catKey) return false;
+      if (state.typeFilter !== "ALL" && f.typeFilter !== state.typeFilter) return false;
+      const filteredEcoles = getFilteredEcoles(f);
+      if (filteredEcoles.length === 0) return false;
+
+      if (!q) return true;
+      return (
+        f.nom.toLowerCase().includes(q) ||
+        f.resume.toLowerCase().includes(q) ||
+        f.diplomeDuree.toLowerCase().includes(q) ||
+        f.vigilance.toLowerCase().includes(q) ||
+        f.debouches.some((d) => d.toLowerCase().includes(q)) ||
+        filteredEcoles.some(
+          (e) =>
+            e.nom.toLowerCase().includes(q) ||
+            e.ville.toLowerCase().includes(q) ||
+            e.dept.includes(q) ||
+            (e.modalite && e.modalite.toLowerCase().includes(q)) ||
+            (e.statut && e.statut.toLowerCase().includes(q))
+        )
+      );
+    }
+
+    function renderAllSections() {
+      const container = document.getElementById("sectionsContainer");
+      const q = state.search.trim().toLowerCase();
+
+      Object.keys(SECTIONS_META).forEach((cat) => {
+        const count = FORMATIONS.filter((f) => matchesFormation(f, cat, q)).length;
+        document.getElementById(`count-${cat}`).textContent = count;
+      });
+
+      container.innerHTML = Object.entries(SECTIONS_META)
+        .map(([catKey, meta]) => {
+          const rows = FORMATIONS.filter((f) => matchesFormation(f, catKey, q));
+          const isActive = state.activeTab === catKey ? "active" : "";
+
+          const tableBodyHtml = rows.length
+            ? rows
+                .map((f) => {
+                  const synth = computeSyntheticScore(f.coherence, f.accessibilite);
+                  const scoreCls = getScoreClass(synth);
+                  const debouchesHtml = f.debouches.map((d) => `<li>${d}</li>`).join("");
+                  const ecolesVisibles = getFilteredEcoles(f);
+                  const deptsUniques = [...new Set(ecolesVisibles.map((e) => e.dept))];
+                  const deptPillsHtml = deptsUniques
+                    .map((d) => `<span class="dept-pill">Dép. ${d}</span>`)
+                    .join("");
+                  const modalitesHtml = getModalitesBadgesHtml(ecolesVisibles);
+
+                  const bestCommute = getBestCommuteForFormation(f);
+                  const commuteBadgeHtml = bestCommute
+                    ? `<div class="commute-row-badge">⏱️ ${formatDuration(bestCommute.commute.minutes)} (~${bestCommute.commute.distKm} km)<br /><span style="font-weight:500;">${bestCommute.commute.modeLabel} → ${bestCommute.ecole.ville} (${bestCommute.ecole.dept})</span></div>`
+                    : "";
+
+                  return `
+                    <tr>
+                      <td>
+                        <div class="formation-title">${f.nom}</div>
+                        <div class="formation-desc">${f.resume}</div>
+                        <a href="${f.onisepUrl}" target="_blank" rel="noopener noreferrer">🔗 Fiche ONISEP ↗</a>
+                      </td>
+                      <td>
+                        <span class="meta-tag">${f.diplomeDuree}</span>
+                        ${modalitesHtml}
+                        <div class="dept-pills">${deptPillsHtml}</div>
+                        ${commuteBadgeHtml}
+                      </td>
+                      <td>
+                        <ul class="debouches-list">${debouchesHtml}</ul>
+                      </td>
+                      <td>
+                        <div class="score-wrapper" tabindex="0">
+                          <span class="score-badge ${scoreCls}" aria-label="Indice synthétique ${synth} sur 10">
+                            ${synth}/10
+                          </span>
+                          <div class="score-tooltip" role="tooltip">
+                            <div class="subscore-row">
+                              <span>Cohérence STMG :</span>
+                              <strong>${f.coherence}/10</strong>
+                            </div>
+                            <div class="subscore-row">
+                              <span>Accessibilité Parcoursup :</span>
+                              <strong>${f.accessibilite}/10</strong>
+                            </div>
+                            <div class="subscore-note">
+                              Estimation qualitative d'aide à l'orientation dans l'académie d'Aix-Marseille (moyenne : ${synth}/10).
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="vigilance-text">${f.vigilance}</div>
+                        <div class="action-links">
+                          <button type="button" class="btn btn-primary btn-sm open-schools-btn" data-formation-id="${f.id}">
+                            📍 Où se former ? (${ecolesVisibles.length})
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                })
+                .join("")
+            : `<tr><td colspan="5" style="text-align:center; padding:2rem; color:var(--muted);">Aucune formation ne correspond à vos critères (département, modalité/réseau, diplôme ou mot-clé) dans cette catégorie.</td></tr>`;
+
+          return `
+            <section class="section-panel ${isActive}" id="panel-${catKey}" role="tabpanel">
+              <div class="section-header">
+                <div>
+                  <h2>${meta.title}</h2>
+                  <p>${meta.desc}</p>
+                </div>
+                <span class="meta-tag">${rows.length} filière(s) affichée(s)</span>
+              </div>
+              <div class="table-card">
+                <div class="table-responsive">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th style="width: 28%;">Formation / Diplôme</th>
+                        <th style="width: 20%;">Type, durée, modalité &amp; trajet</th>
+                        <th style="width: 20%;">Exemples de débouchés / métiers</th>
+                        <th style="width: 10%;">Indice cohérence &amp; accessibilité (/10)</th>
+                        <th style="width: 22%;">Points de vigilance &amp; lieux</th>
+                      </tr>
+                    </thead>
+                    <tbody>${tableBodyHtml}</tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          `;
+        })
+        .join("");
+
+      document.querySelectorAll(".open-schools-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openSchoolsModal(btn.getAttribute("data-formation-id"));
+        });
+      });
+    }
+
+    async function openSchoolsModal(formationId) {
+      const formation = FORMATIONS.find((item) => item.id === formationId);
+      if (!formation) return;
+
+      const modal = document.getElementById("schoolModal");
+      const titleEl = document.getElementById("modalTitle");
+      const subtitleEl = document.getElementById("modalSubtitle");
+      const bodyEl = document.getElementById("modalBody");
+
+      const deptText =
+        state.deptFilter === "ALL"
+          ? "Académie d'Aix-Marseille (04, 05, 13, 84)"
+          : `Département ${DEPT_LABELS[state.deptFilter]}`;
+
+      titleEl.textContent = `Où se former ? — ${formation.nom}`;
+      subtitleEl.textContent = `${formation.diplomeDuree} • ${deptText}`;
+
+      const hasDomicile = state.domicile.trim().length > 0;
+      const modeLabel = (MODE_CONFIG[state.transport] || MODE_CONFIG.transports).label;
+
+      if (hasDomicile && !state.originCoords) {
+        state.originCoords = await geocodeDomicile(state.domicile);
+      }
+
+      const ecoles = getFilteredEcoles(formation);
+
+      if (hasDomicile && state.originCoords) {
+        await refineCommutesForEcoles(ecoles, state.transport, state.originCoords);
+        renderAllSections();
+      }
+
+      let summaryHtml;
+      if (hasDomicile && state.originCoords) {
+        summaryHtml = `<div class="commute-summary">
+             <strong>Trajet domicile → lieu de formation :</strong> depuis « <strong>${escapeHtml(state.originCoords.displayName || state.domicile.trim())}</strong> » en <strong>${modeLabel}</strong>.<br />
+             <span style="font-size:0.78rem;">Établissements triés du temps de trajet estimé le plus court au plus long. Cliquez sur « Itinéraire réel » pour ouvrir la carte détaillée.</span>
+           </div>`;
+      } else if (hasDomicile && !state.originCoords) {
+        summaryHtml = `<div class="commute-summary" style="background:#fffbeb; border-color:#fde68a; color:#92400e;">
+             ⚠️ <strong>Adresse non localisée :</strong> impossible de situer « <strong>${escapeHtml(state.domicile.trim())}</strong> ». Précisez une commune ou un code postal de l'académie (ex. : <em>Vitrolles 13127</em>, <em>Luynes</em>, <em>Aix-en-Provence</em>, <em>Avignon</em>, <em>Gap</em>).
+           </div>`;
+      } else {
+        summaryHtml = `<div class="commute-summary">
+             💡 <strong>Calculez votre temps de trajet :</strong> saisissez votre adresse ou ville de domicile dans la barre en haut de page (ex. : <em>Vitrolles</em>, <em>Luynes</em>, <em>Aix-en-Provence</em>, <em>Marseille</em>, <em>Avignon</em>, <em>Gap</em>…) et choisissez votre moyen de transport (<strong>${modeLabel}</strong>).
+           </div>`;
+      }
+
+      const ecolesWithCommute = ecoles
+        .map((ecole) => ({
+          ecole,
+          commute: estimateCommuteSync(ecole, state.transport, state.domicile, state.originCoords)
+        }))
+        .sort((a, b) => {
+          if (!a.commute || !b.commute) return 0;
+          return a.commute.minutes - b.commute.minutes;
+        });
+
+      const schoolsHtml = ecolesWithCommute
+        .map(({ ecole, commute }) => {
+          const statutBadge =
+            ecole.statut === "Public"
+              ? `<span class="statut-badge statut-public">Public</span>`
+              : `<span class="statut-badge statut-prive">Privé / CFA</span>`;
+
+          const modText = ecole.modalite || "Statut scolaire";
+          const modLower = modText.toLowerCase();
+          let modCls = "mod-scolaire";
+          if (modLower.includes("scolaire") && modLower.includes("alternance")) {
+            modCls = "mod-mixte";
+          } else if (modLower.includes("alternance")) {
+            modCls = "mod-alternance";
+          }
+          const modaliteBadge = `<span class="modalite-pill ${modCls}">🎓 ${escapeHtml(modText)}</span>`;
+
+          const isForpro =
+            modLower.includes("forpro") || (ecole.nom && ecole.nom.toLowerCase().includes("greta-cfa"));
+          const forproBadge = isForpro
+            ? `<span class="modalite-pill mod-forpro">🏛️ Réseau FORPRO PACA</span>`
+            : "";
+
+          const originParam = hasDomicile ? `&origin=${encodeURIComponent(state.domicile.trim())}` : "";
+          const destParam = encodeURIComponent(`${ecole.nom}, ${ecole.addr}`);
+          const mapsUrl = `https://www.google.com/maps/dir/?api=1${originParam}&destination=${destParam}`;
+
+          const commuteHtml = commute
+            ? `<div class="trajet-time">⏱️ ${formatDuration(commute.minutes)}</div>
+               <div class="trajet-sub">${commute.modeLabel}${commute.distKm ? ` (~${commute.distKm} km)` : ""}</div>`
+            : `<div class="trajet-sub">${hasDomicile ? "Adresse à préciser pour le calcul" : `Renseignez un domicile pour estimer le trajet en ${modeLabel.toLowerCase()}`}</div>`;
+
+          return `
+            <div class="school-item">
+              <div style="flex: 1 1 390px;">
+                <div class="school-name">${ecole.nom}</div>
+                <div class="school-badges">
+                  ${statutBadge}
+                  ${modaliteBadge}
+                  ${forproBadge}
+                </div>
+                <div class="school-addr">📍 ${ecole.addr} — <strong>${ecole.ville} (${ecole.dept})</strong></div>
+              </div>
+              <div class="trajet-box">
+                ${commuteHtml}
+                <div style="margin-top:0.35rem;">
+                  <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer">🗺️ Itinéraire réel ↗</a>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      bodyEl.innerHTML = `
+        ${summaryHtml}
+        <div class="school-list">${schoolsHtml}</div>
+        <div style="margin-top:1.1rem; font-size:0.8rem; color:var(--muted);">
+          Consultez la carte officielle sur <a href="https://www.parcoursup.gouv.fr" target="_blank" rel="noopener noreferrer">Parcoursup.gouv.fr</a>, l'offre d'alternance publique sur <a href="https://www.forpro-paca.com" target="_blank" rel="noopener noreferrer">FORPRO PACA</a> et la fiche <a href="${formation.onisepUrl}" target="_blank" rel="noopener noreferrer">ONISEP</a>.
+        </div>
+      `;
+
+      modal.classList.add("open");
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Événements onglets
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetTab = btn.getAttribute("data-tab");
+        state.activeTab = targetTab;
+
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          const active = b.getAttribute("data-tab") === targetTab;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+
+        document.querySelectorAll(".section-panel").forEach((panel) => {
+          panel.classList.toggle("active", panel.id === `panel-${targetTab}`);
+        });
+      });
+    });
+
+    // Recherche & filtres diplômes
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderAllSections();
+    });
+
+    document.querySelectorAll("#typeChips .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#typeChips .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.typeFilter = chip.getAttribute("data-type");
+        renderAllSections();
+      });
+    });
+
+    // Filtres modalités & réseaux
+    document.querySelectorAll("#modaliteChips .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#modaliteChips .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.modaliteFilter = chip.getAttribute("data-mod");
+        renderAllSections();
+      });
+    });
+
+    // Domicile, transport & département
+    const domicileInput = document.getElementById("domicileInput");
+    const transportSelect = document.getElementById("transportSelect");
+    const deptSelect = document.getElementById("deptSelect");
+    const commuteStatus = document.getElementById("commuteStatus");
+    const saveCommuteBtn = document.getElementById("saveCommuteBtn");
+
+    async function applyCommuteSettings() {
+      const prevDom = state.domicile.trim();
+      const nextDom = domicileInput.value.trim();
+      state.domicile = nextDom;
+      state.transport = transportSelect.value;
+      state.deptFilter = deptSelect.value;
+
+      if (!nextDom) {
+        state.originCoords = null;
+        commuteStatus.classList.remove("visible", "warning");
+        commuteStatus.textContent = "";
+        renderAllSections();
+        return;
+      }
+
+      saveCommuteBtn.disabled = true;
+      commuteStatus.classList.remove("warning");
+      commuteStatus.classList.add("visible");
+      commuteStatus.textContent = `⏳ Localisation de « ${nextDom} » et calcul des trajets en cours...`;
+
+      if (nextDom !== prevDom || !state.originCoords) {
+        state.originCoords = await geocodeDomicile(nextDom);
+      }
+
+      const modeLabel = (MODE_CONFIG[state.transport] || MODE_CONFIG.transports).label;
+
+      if (!state.originCoords) {
+        saveCommuteBtn.disabled = false;
+        commuteStatus.classList.add("warning");
+        commuteStatus.textContent = `⚠️ Impossible de localiser « ${nextDom} ». Essayez avec le nom de la commune ou le code postal (ex. : 13127 Vitrolles, Luynes, Aix-en-Provence, Avignon, Gap...).`;
+        renderAllSections();
+        return;
+      }
+
+      renderAllSections();
+
+      const resolvedName = state.originCoords.displayName || nextDom;
+      commuteStatus.textContent = `✓ Trajets calculés depuis « ${resolvedName} » en ${modeLabel} vers chaque établissement de l'Académie d'Aix-Marseille.`;
+
+      const allVisibleEcoles = FORMATIONS.flatMap((f) => getFilteredEcoles(f));
+      await refineCommutesForEcoles(allVisibleEcoles, state.transport, state.originCoords);
+
+      saveCommuteBtn.disabled = false;
+      renderAllSections();
+    }
+
+    saveCommuteBtn.addEventListener("click", applyCommuteSettings);
+
+    domicileInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        applyCommuteSettings();
+      }
+    });
+
+    transportSelect.addEventListener("change", () => {
+      state.transport = transportSelect.value;
+      if (state.domicile.trim()) {
+        applyCommuteSettings();
+      }
+    });
+
+    deptSelect.addEventListener("change", () => {
+      state.deptFilter = deptSelect.value;
+      if (state.domicile.trim() && state.originCoords) {
+        applyCommuteSettings();
+      } else {
+        renderAllSections();
+      }
+    });
+
+    document.getElementById("resetCommuteBtn").addEventListener("click", () => {
+      domicileInput.value = "";
+      transportSelect.value = "transports";
+      deptSelect.value = "ALL";
+      state.domicile = "";
+      state.transport = "transports";
+      state.deptFilter = "ALL";
+      state.originCoords = null;
+      commuteStatus.classList.remove("visible", "warning");
+      commuteStatus.textContent = "";
+      renderAllSections();
+    });
+
+    // Fermeture modale
+    const modal = document.getElementById("schoolModal");
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      modal.classList.remove("open");
+    });
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) {
+        modal.classList.remove("open");
+      }
+    });
+
+    // Initialisation
+    renderAllSections();
+  </script>
+</body>
+</html>
